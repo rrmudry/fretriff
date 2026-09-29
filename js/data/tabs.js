@@ -853,6 +853,137 @@ export const TAB_PRESETS = [
       { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 2.0, label: 'E5' }
     ]
   },
+  {
+    id: 'overthinker_hudson_stone',
+    title: 'Overthinker (Indie-Rock Power Riff)',
+    artist: 'Hudson Stone',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Power Chords)',
+    tempo: 158,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The driving debut single by Hudson Stone! Driven by an infectious C#5 -> E5 -> B5 -> F#5 punchy electric guitar power progression.',
+    tips: 'Use crisp downstrokes with a crunchy electric overdrive. Keep the rhythm tight: hit C#5 on fret 4 (A string), open E5, B5 on fret 2 (A string), and F#5 on fret 2 (Low E string)!',
+    tabColumns: [
+      // Measure 1: C#5 (Fret 4 on A string, Fret 6 on D string)
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.75, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.75, label: 'C#5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      // Measure 2: E5 (Open Low E string, Fret 2 on A string)
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.75, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.75, label: 'E5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      // Measure 3: B5 (Fret 2 on A string, Fret 4 on D string)
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.75, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.75, label: 'B5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      // Measure 4: F#5 (Fret 2 on Low E string, Fret 4 on A string)
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.75, label: 'F#5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.75, label: 'F#5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 1.0, label: 'F#5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 1.0, label: 'F#5' }
+    ]
+  },
+  {
+    id: 'overthinker_melody',
+    title: 'Overthinker (Chorus Vocal Hook & Lead Melody)',
+    artist: 'Hudson Stone',
+    tabCategory: 'solos',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Lead Melody)',
+    tempo: 158,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The catchy chorus vocal hook from Hudson Stone\'s debut: "Oh, I\'m an overthinker, thinkin\'... but I never thought twice about you!"',
+    tips: 'Played across the top 2 strings (B and High E). Use index finger on fret 2 and ring finger on fret 4 for smooth transitions.',
+    tabColumns: [
+      // "Oh, I'm an over-" (B -> C# -> E -> F# -> G# -> G#)
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 4, fret: 2 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 1.0, label: 'G#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 1.0, label: 'G#' },
+      // "-thinker, thinkin'" (G# -> F# -> E -> E)
+      { notes: [{ str: 5, fret: 4 }], dur: 0.75, label: 'G#' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.75, label: 'F#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 1.5, label: 'E' },
+      { notes: [], dur: 1.0, label: '-' },
+      // "Everything that I say" (E E E E F# G#)
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 1.5, label: 'G#' },
+      // "Everything that I try to do" (G# G# G# F# E F#)
+      { notes: [{ str: 5, fret: 4 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 2 }], dur: 1.5, label: 'F#' },
+      // "I'm overthinkin', thinkin'" (G# -> F# -> E -> E)
+      { notes: [{ str: 5, fret: 4 }], dur: 0.75, label: 'G#' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.75, label: 'F#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 5, fret: 0 }], dur: 1.5, label: 'E' },
+      // "But I never thought twice, never thought twice about you"
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 4, fret: 2 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 5, fret: 4 }], dur: 1.0, label: 'G#' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 2 }], dur: 1.0, label: 'F#' },
+      { notes: [{ str: 5, fret: 0 }], dur: 2.0, label: 'E' }
+    ]
+  },
+  {
+    id: 'overthinker_single_string',
+    title: 'Overthinker (1-String Super Beginner Slide)',
+    artist: 'Hudson Stone',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    stringTarget: 'Low 6th String (E)',
+    tempo: 158,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Play the whole song on just the thickest 6th string! Slide between fret 9 (C#), open 0 (E), fret 7 (B), and fret 2 (F#). Instant day-one rock success!',
+    tips: 'Slide your index finger along the 6th string: 9 -> 0 -> 7 -> 2. Count 4 steady beats for each note.',
+    tabColumns: [
+      // Measure 1: Fret 9 (C#)
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      // Measure 2: Fret 0 (Open E)
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      // Measure 3: Fret 7 (B)
+      { notes: [{ str: 0, fret: 7 }], dur: 1.0, label: '7 (B)' },
+      { notes: [{ str: 0, fret: 7 }], dur: 1.0, label: '7 (B)' },
+      { notes: [{ str: 0, fret: 7 }], dur: 1.0, label: '7 (B)' },
+      { notes: [{ str: 0, fret: 7 }], dur: 1.0, label: '7 (B)' },
+      // Measure 4: Fret 2 (F#)
+      { notes: [{ str: 0, fret: 2 }], dur: 1.0, label: '2 (F#)' },
+      { notes: [{ str: 0, fret: 2 }], dur: 1.0, label: '2 (F#)' },
+      { notes: [{ str: 0, fret: 2 }], dur: 1.0, label: '2 (F#)' },
+      { notes: [{ str: 0, fret: 2 }], dur: 1.0, label: '2 (F#)' }
+    ]
+  },
 
   // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS

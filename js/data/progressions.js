@@ -4,6 +4,21 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'overthinker_hudson_stone_prog',
+    title: 'Overthinker (Hudson Stone)',
+    subtitle: 'The modern vi - I - V - ii indie-rock groove (C#m - E - B - F#m)',
+    key: 'E Major / C#m',
+    numerals: 'vi - I - V - ii (or i - III - VII - iv)',
+    chords: ['Cs5_power', 'E5_power', 'B5_power', 'Fs5_power'],
+    tempo: 158,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'U', 'U', 'D', 'U'],
+    category: 'Pop & Modern Rock',
+    songs: ["Overthinker - Hudson Stone", "Youngblood vibe - 5 Seconds of Summer", "Tongue Tied vibe - Grouplove"],
+    theoryExplanation: 'Hudson Stone’s "Overthinker" progression flows from moody C#m (vi) up to bright, open E (I), drives through solid B (V), and pivots smoothly on F#m (ii). Using power chords gives it an authentic, punchy indie-rock crunch!'
+  },
+  {
     id: 'offspring_punk_anthem',
     title: "The Kids Aren't Alright & Self Esteem (The Offspring)",
     subtitle: 'The driving vi - IV - I - V 90s punk power chord progression',

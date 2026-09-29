@@ -381,6 +381,32 @@ export const CHORDS = [
     tip: '1st fret on 5th (A) string. Fundamental punk chord.'
   },
   {
+    id: 'B5_power',
+    name: 'B5 Power Chord (Movable)',
+    shortName: 'B5',
+    category: ['power_chords'],
+    difficulty: 'Beginner (2 Fingers)',
+    frets: [-1, 2, 4, 4, -1, -1],
+    fingers: [-1, 1, 3, 4, -1, -1],
+    rootString: 1,
+    notesSpelled: ['X', 'B', 'F#', 'B', 'X', 'X'],
+    baseFret: 1,
+    tip: '2nd fret on 5th (A) string. Fundamental alt-rock, pop-punk, and indie power chord.'
+  },
+  {
+    id: 'Cs5_power',
+    name: 'C#5 / Db5 Power Chord',
+    shortName: 'C#5',
+    category: ['power_chords'],
+    difficulty: 'Beginner (2 Fingers)',
+    frets: [-1, 4, 6, 6, -1, -1],
+    fingers: [-1, 1, 3, 4, -1, -1],
+    rootString: 1,
+    notesSpelled: ['X', 'C#', 'G#', 'C#', 'X', 'X'],
+    baseFret: 1,
+    tip: '4th fret on 5th (A) string. Essential modern indie-rock and alt-pop power chord!'
+  },
+  {
     id: 'Db5_power',
     name: 'Db5 / C#5 Power Chord',
     shortName: 'Db5',
@@ -395,8 +421,47 @@ export const CHORDS = [
   },
 
   // =========================================================================
-  // ✨ EASY F & COLOR CHORDS
+  // ✨ EASY F, C#m, F#m, B & COLOR CHORDS
   // =========================================================================
+  {
+    id: 'Csm_min',
+    name: 'C# Minor (Easy Mini)',
+    shortName: 'C#m',
+    category: ['color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [-1, -1, -1, 6, 5, 4],
+    fingers: [-1, -1, -1, 3, 2, 1],
+    rootString: 3,
+    notesSpelled: ['X', 'X', 'X', 'C#', 'E', 'G#'],
+    baseFret: 4,
+    tip: 'No barre needed! Just 3 fingers on the top 3 strings: frets 6, 5, and 4.'
+  },
+  {
+    id: 'Fsm_min',
+    name: 'F# Minor (Easy Mini)',
+    shortName: 'F#m',
+    category: ['color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [-1, -1, 4, 2, 2, 2],
+    fingers: [-1, -1, 3, 1, 1, 1],
+    rootString: 2,
+    notesSpelled: ['X', 'X', 'F#', 'A', 'C#', 'F#'],
+    baseFret: 1,
+    tip: 'Barre the top 3 strings at fret 2 with your index finger and put ring finger on fret 4 of the D string.'
+  },
+  {
+    id: 'B_easy',
+    name: 'B Major (Easy / Mini)',
+    shortName: 'B',
+    category: ['color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [-1, -1, 4, 4, 4, 2],
+    fingers: [-1, -1, 2, 3, 4, 1],
+    rootString: 2,
+    notesSpelled: ['X', 'X', 'F#', 'B', 'D#', 'F#'],
+    baseFret: 1,
+    tip: 'Index finger on 2nd fret high E, and fingers 2, 3, 4 on 4th fret of D, G, B strings.'
+  },
   {
     id: 'F_easy',
     name: 'F Major (Easy / Mini)',
