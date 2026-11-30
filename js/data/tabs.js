@@ -986,6 +986,279 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
+  // ⚡ WEEZER (OK HUMAN)
+  // =========================================================================
+  {
+    id: 'all_my_favorite_songs_chords',
+    title: 'All My Favorite Songs (Chorus & Verse Chords — Key of E)',
+    artist: 'Weezer',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner-Intermediate (Chords)',
+    tempo: 81,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Weezer\'s orchestral alt-pop hit from OK Human! Plays the bittersweet Chorus/Verse loop (E → G#7 → C#m → A) followed by the Post-Chorus hook ("I don\'t know what\'s wrong with me": A → E → G#7 → C#m).',
+    tips: 'Use the no-barre G#7 (4-x-4-5-4-x) and C#m (x-4-6-6-5-x) shapes from the Chord Library so you can change smoothly every 2 beats!',
+    tabColumns: [
+      // Chorus Phrase 1: "All my favorite songs are slow and sad"
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }, { str: 4, fret: 5 }], dur: 1.0, label: 'C#m' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }, { str: 4, fret: 5 }], dur: 1.0, label: 'C#m' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      // Chorus Phrase 2: "All my favorite people make me mad"
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }, { str: 4, fret: 5 }], dur: 1.0, label: 'C#m' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }, { str: 4, fret: 5 }], dur: 1.0, label: 'C#m' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      // Post-Chorus: "I don't know what's wrong with me (ooh, ooh, ooh)"
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 1.0, label: 'A' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 0, fret: 4 }, { str: 2, fret: 4 }, { str: 3, fret: 5 }, { str: 4, fret: 4 }], dur: 1.0, label: 'G#7' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }, { str: 4, fret: 5 }], dur: 2.0, label: 'C#m' }
+    ]
+  },
+  {
+    id: 'all_my_favorite_songs_easy_open',
+    title: 'All My Favorite Songs (Easy Open Arpeggio — C / Capo 4)',
+    artist: 'Weezer',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (Open Chords)',
+    tempo: 81,
+    timeSignature: '4/4',
+    tuning: 'Standard (Capo 4 for Original Pitch / Open Standard)',
+    description: 'Beginner-friendly open chord arpeggio using C → E7 → Am → F for the Chorus and F → C → E7 → Am for the Post-Chorus! Put a capo on fret 4 to match the studio E Major key.',
+    tips: 'Hold each Electric Dozen chord shape steady and pluck Bass → G → B → High E in smooth 8th notes.',
+    tabColumns: [
+      // Chorus: C -> E7 -> Am -> F
+      { notes: [{ str: 1, fret: 3 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E7' },
+      { notes: [{ str: 2, fret: 0 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 3, fret: 1 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 1, fret: 0 }], dur: 0.5, label: 'Am' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 2, fret: 3 }], dur: 0.5, label: 'F' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      // Post-Chorus: F -> C -> E7 -> Am (sustained chord)
+      { notes: [{ str: 2, fret: 3 }], dur: 0.5, label: 'F' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 1, fret: 3 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E7' },
+      { notes: [{ str: 2, fret: 0 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 3, fret: 1 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'Am' }
+    ]
+  },
+  {
+    id: 'all_my_favorite_songs_intro',
+    title: 'All My Favorite Songs (Baroque-Pop Intro Melody)',
+    artist: 'Weezer',
+    tabCategory: 'solos',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (1st-Position Lead)',
+    tempo: 161,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The sparkling OK Human orchestral intro arranged in 1st position (Key of Ab Major)! Right after this 8-bar melody finishes, the song surprises listeners by modulating into E Major for the Chorus.',
+    tips: 'Keep your hand anchored in 1st position (Index = Fret 1, Middle = Fret 2, Ring = Fret 3, Pinky = Fret 4) across the D, G, and B strings. Try Clean Electric tone!',
+    tabColumns: [
+      // Bar 1
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 3, fret: 1 }], dur: 0.5, label: 'Ab' },
+      { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 3, fret: 3 }], dur: 1.5, label: 'Bb' },
+      // Bar 2
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.5, label: 'Db' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.5, label: 'Db' },
+      // Bar 3
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 4, fret: 4 }], dur: 1.0, label: 'Eb' },
+      { notes: [{ str: 4, fret: 4 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.0, label: 'Db' },
+      { notes: [{ str: 4, fret: 2 }], dur: 0.5, label: 'Db' },
+      // Bar 4
+      { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 3, fret: 3 }], dur: 2.0, label: 'Bb' },
+      // Bar 5 (Repeat Bar 1)
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 3, fret: 1 }], dur: 0.5, label: 'Ab' },
+      { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 3, fret: 3 }], dur: 1.5, label: 'Bb' },
+      // Bar 6 (Repeat Bar 2)
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.5, label: 'Db' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.5, label: 'Db' },
+      // Bar 7 (Repeat Bar 3)
+      { notes: [{ str: 2, fret: 1 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 4, fret: 4 }], dur: 1.0, label: 'Eb' },
+      { notes: [{ str: 4, fret: 4 }], dur: 0.5, label: 'Eb' },
+      { notes: [{ str: 4, fret: 2 }], dur: 1.0, label: 'Db' },
+      { notes: [{ str: 4, fret: 2 }], dur: 0.5, label: 'Db' },
+      // Bar 8 (Final cadence to Ab)
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb' },
+      { notes: [{ str: 3, fret: 1 }], dur: 0.5, label: 'Ab' },
+      { notes: [{ str: 3, fret: 1 }], dur: 1.5, label: 'Ab' }
+    ]
+  },
+  {
+    id: 'all_my_favorite_songs_riff',
+    title: 'All My Favorite Songs (Live Rock Power Riff)',
+    artist: 'Weezer',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Power Chords)',
+    tempo: 161,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Crank the Overdrive! Play Weezer\'s live electric guitar power-chord arrangement for both the Chorus (E5 → G#5 → C#5 → A5) and the Post-Chorus hook (A5 → E5 → G#5 → C#5).',
+    tips: 'Use crisp downstrokes on beats 1, 2+, 3, 4: hit open E5, slide to G#5 (fret 4 Low E), drop to C#5 (fret 4 A string), and resolve to open A5!',
+    tabColumns: [
+      // Chorus: E5 -> G#5 -> C#5 -> A5
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 0.5, label: 'G#5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 0.5, label: 'A5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+
+      // Post-Chorus: A5 -> E5 -> G#5 -> C#5
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 0.5, label: 'A5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 0.5, label: 'G#5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'G#5' },
+
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' }
+    ]
+  },
+  {
+    id: 'all_my_favorite_songs_single_string',
+    title: 'All My Favorite Songs (1-String Super Beginner Slide)',
+    artist: 'Weezer',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    stringTarget: 'Low 6th String (E)',
+    tempo: 161,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Play along with the whole Weezer song on just the thickest 6th string! Covers both the Chorus (0 → 4 → 9 → 5) and the Post-Chorus hook (5 → 0 → 4 → 9).',
+    tips: 'Slide one finger cleanly along the 6th string: Chorus is 0 (E) → 4 (G#) → 9 (C#) → 5 (A), then Post-Chorus goes 5 (A) → 0 (E) → 4 (G#) → 9 (C#).',
+    tabColumns: [
+      // Chorus Measure 1: 0 (E)
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      // Chorus Measure 2: 4 (G#)
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      // Chorus Measure 3: 9 (C#)
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      // Chorus Measure 4: 5 (A)
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      // Post-Chorus Measure 5: 5 (A)
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: '5 (A)' },
+      // Post-Chorus Measure 6: 0 (E)
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      // Post-Chorus Measure 7: 4 (G#)
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: '4 (G#)' },
+      // Post-Chorus Measure 8: 9 (C#)
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' },
+      { notes: [{ str: 0, fret: 9 }], dur: 1.0, label: '9 (C#)' }
+    ]
+  },
+
+  // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS
   // =========================================================================
   {

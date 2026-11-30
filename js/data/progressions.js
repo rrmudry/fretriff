@@ -4,6 +4,36 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'all_my_favorite_songs_weezer_prog',
+    title: 'All My Favorite Songs (Weezer — Original Key E)',
+    subtitle: 'The bittersweet I - III7 - vi - IV baroque-pop progression (E - G#7 - C#m - A)',
+    key: 'E Major',
+    numerals: 'I - III7 (V7/vi) - vi - IV',
+    chords: ['E_maj', 'Gs7_dom', 'Csm_voiced', 'A_maj'],
+    tempo: 81,
+    beatsPerChord: 2,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D'],
+    category: 'Indie & Alternative',
+    songs: ['All My Favorite Songs - Weezer', 'Where Is My Mind vibe - Pixies', 'Santeria vibe - Sublime'],
+    theoryExplanation: 'Weezer starts bright and open on E (I), then throws in a chromatic secondary dominant G#7 (V7/vi) to create bittersweet tension that snaps straight into moody C#m (vi) on the word "sad" before lifting warmly to A (IV). Beginners can also switch to the Easy Open C version with a capo on fret 4!'
+  },
+  {
+    id: 'all_my_favorite_songs_easy_c_prog',
+    title: 'All My Favorite Songs (Weezer — Easy Open C / Capo 4)',
+    subtitle: 'Beginner-friendly Electric Dozen shapes for the I - III7 - vi - IV hook (C - E7 - Am - F)',
+    key: 'C Major (Capo 4 = E)',
+    numerals: 'I - III7 (V7/vi) - vi - IV',
+    chords: ['C_maj', 'E7_dom', 'Am_min', 'F_easy'],
+    tempo: 81,
+    beatsPerChord: 2,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D'],
+    category: 'Indie & Alternative',
+    songs: ['All My Favorite Songs (Capo 4) - Weezer', 'Space Oddity (verse twist) - David Bowie', 'Sitting on the Dock of the Bay vibe - Otis Redding'],
+    theoryExplanation: 'Uses just four open Electric Dozen chords (C, E7, Am, F)! Placing a capo on the 4th fret matches Weezer\'s original E Major recording pitch—or play without a capo directly along with FretRiff\'s backing band.'
+  },
+  {
     id: 'overthinker_hudson_stone_prog',
     title: 'Overthinker (Hudson Stone)',
     subtitle: 'The modern vi - I - V - ii indie-rock groove (C#m - E - B - F#m)',

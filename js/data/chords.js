@@ -437,6 +437,32 @@ export const CHORDS = [
     tip: 'No barre needed! Just 3 fingers on the top 3 strings: frets 6, 5, and 4.'
   },
   {
+    id: 'Gs7_dom',
+    name: 'G# Dominant 7th (G#7 / Ab7 No-Barre)',
+    shortName: 'G#7',
+    category: ['sevenths', 'color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [4, -1, 4, 5, 4, -1],
+    fingers: [1, -1, 2, 4, 3, -1],
+    rootString: 0,
+    notesSpelled: ['G#', 'X', 'F#', 'C', 'D#', 'X'],
+    baseFret: 4,
+    tip: 'Classic 4-finger dominant 7th shape—no full barre needed! The bright C (B#) note pulls your ear irresistibly into C#m (heard in Weezer\'s "All My Favorite Songs").'
+  },
+  {
+    id: 'Csm_voiced',
+    name: 'C# Minor (4-String No-Barre)',
+    shortName: 'C#m',
+    category: ['color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [-1, 4, 6, 6, 5, -1],
+    fingers: [-1, 1, 3, 4, 2, -1],
+    rootString: 1,
+    notesSpelled: ['X', 'C#', 'G#', 'C#', 'E', 'X'],
+    baseFret: 4,
+    tip: 'Full C#m sound with the low C# root and zero barre! Index on A-4, Middle on B-5, Ring on D-6, Pinky on G-6.'
+  },
+  {
     id: 'Fsm_min',
     name: 'F# Minor (Easy Mini)',
     shortName: 'F#m',
