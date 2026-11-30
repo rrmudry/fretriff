@@ -4,6 +4,51 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'gives_you_hell_aar_prog',
+    title: 'Gives You Hell (The All-American Rejects)',
+    subtitle: 'The bouncy I - V - vi - IV pop-rock hook in E Major (E5 - B5 - C#5 - A5)',
+    key: 'E Major',
+    numerals: 'I - V - vi - IV',
+    chords: ['E5_power', 'B5_power', 'Cs5_power', 'A5_power'],
+    tempo: 100,
+    beatsPerChord: 4,
+    drumPattern: 'pop_groove',
+    strumPattern: ['D', 'D', 'U', 'U', 'D', 'U'],
+    category: 'Pop & Modern Rock',
+    songs: ['Gives You Hell - The All-American Rejects', 'Dirty Little Secret - The All-American Rejects', 'Move Along - The All-American Rejects'],
+    theoryExplanation: 'The All-American Rejects nail the classic I - V - vi - IV formula in E Major: bright open E5 (I) jumps to B5 (V), dips into dramatic C#5 (vi), and lifts into A5 (IV) to launch right back into the hook.'
+  },
+  {
+    id: 'dirty_little_secret_aar_prog',
+    title: 'Dirty Little Secret (The All-American Rejects)',
+    subtitle: 'High-energy 144 BPM pop-punk drive (E5 - B5 - C#5 - A5)',
+    key: 'E Major (Standard)',
+    numerals: 'I - V - vi - IV',
+    chords: ['E5_power', 'B5_power', 'Cs5_power', 'A5_power'],
+    tempo: 144,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'D', 'U', 'D', 'U'],
+    category: 'Rock & Punk',
+    songs: ['Dirty Little Secret - The All-American Rejects', 'Move Along - The All-American Rejects', 'All The Small Things vibe - blink-182'],
+    theoryExplanation: 'Cranking the I - V - vi - IV progression up to 144 BPM with tight eighth-note power chords transforms it into an unstoppable 2000s pop-punk anthem!'
+  },
+  {
+    id: 'swing_swing_aar_prog',
+    title: 'Swing, Swing (The All-American Rejects)',
+    subtitle: 'Anthemic I - IV - V - IV chorus in F# Major (F#5 - B5 - C#5 - B5)',
+    key: 'F# Major',
+    numerals: 'I - IV - V - IV',
+    chords: ['Fs5_power', 'B5_power', 'Cs5_power', 'B5_power'],
+    tempo: 128,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'U', 'U', 'D', 'U'],
+    category: 'Rock & Punk',
+    songs: ['Swing, Swing - The All-American Rejects', 'Wild Thing vibe - The Troggs', 'Louie Louie vibe - The Kingsmen'],
+    theoryExplanation: 'Using just three power chords—F#5 (I), B5 (IV), and C#5 (V)—gives "Swing, Swing" its soaring, nostalgic chorus lift before landing back on B5 to build tension for the next repeat.'
+  },
+  {
     id: 'all_my_favorite_songs_weezer_prog',
     title: 'All My Favorite Songs (Weezer — Original Key E)',
     subtitle: 'The bittersweet I - III7 - vi - IV baroque-pop progression (E - G#7 - C#m - A)',

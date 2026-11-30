@@ -1259,6 +1259,226 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
+  // 🎸 THE ALL-AMERICAN REJECTS COLLECTION (Pop-Punk Anthems & Arpeggios)
+  // =========================================================================
+  {
+    id: 'aar_dirty_little_secret_riff',
+    title: 'Dirty Little Secret (Pop-Punk Power Riff)',
+    artist: 'The All-American Rejects',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (High-Energy Power Chords)',
+    tempo: 144,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'High-octane 2000s pop-punk classic! Drives through E5 → B5 → C#5 → A5 with crisp eighth-note energy and a bright octave hook. (Played in Standard E — studio recording is ½-step down in E♭.)',
+    tips: 'Keep your wrist loose for steady eighth-note downstrokes! Anchor on open E5 (0-2), jump to B5 (2-4 on A/D), slide up two frets to C#5 (4-6), and open up on A5 (0-2 on A/D).',
+    tabColumns: [
+      // Measure 1: E5 driving chugs
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      // Measure 2: B5
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      // Measure 3: C#5
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      // Measure 4: A5 + bright octave hook turnaround
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 3, fret: 4 }, { str: 5, fret: 7 }], dur: 0.5, label: 'B oct' },
+      { notes: [{ str: 3, fret: 6 }, { str: 5, fret: 9 }], dur: 0.5, label: 'C# oct' },
+      { notes: [{ str: 3, fret: 4 }, { str: 5, fret: 7 }], dur: 0.5, label: 'B oct' },
+      { notes: [{ str: 3, fret: 1 }, { str: 5, fret: 4 }], dur: 0.5, label: 'G# oct' }
+    ]
+  },
+  {
+    id: 'aar_gives_you_hell_riff',
+    title: 'Gives You Hell (Staccato Groove & Chorus)',
+    artist: 'The All-American Rejects',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Bouncy Groove)',
+    tempo: 100,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Native Standard E Major! Opens with the unmistakable punchy staccato verse groove, then explodes into the sing-along E5 → B5 → C#5 → A5 chorus.',
+    tips: 'Leave crisp rests between the verse hits so the groove bounces, then let the chorus power chords ring out wide open!',
+    tabColumns: [
+      // Verse staccato groove: E - E - B - B - C# - C# - A - B
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 2 }], dur: 0.5, label: 'B' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 2 }], dur: 0.5, label: 'B' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 4 }], dur: 0.5, label: 'C#' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 4 }], dur: 0.5, label: 'C#' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 0 }], dur: 0.5, label: 'A' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 1, fret: 2 }], dur: 1.0, label: 'B' },
+      // Chorus power chords: E5 -> B5 -> C#5 -> A5
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' }
+    ]
+  },
+  {
+    id: 'aar_move_along_riff',
+    title: 'Move Along (Stomping Intro & Chorus)',
+    artist: 'The All-American Rejects',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Anthem Chug)',
+    tempo: 110,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Built around a thunderous palm-muted drum-and-guitar stomp that opens up into a huge D5 → A5 → B5 → G5 pop-rock chorus. (Arranged in Standard D — studio is ½-step up in E♭.)',
+    tips: 'Mute the intro D5 chugs lightly with the side of your picking hand, then lift off for the wide-open chorus chords!',
+    tabColumns: [
+      // Stomping intro pulse on D5
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [], dur: 0.5, label: '-' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      // Chorus: D5 -> A5 -> B5 -> G5
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 1.0, label: 'D5' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 0.5, label: 'A5' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 0.5, label: 'A5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 1.0, label: 'G5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 1.0, label: 'G5' },
+      // Melodic chorus hook: D - E - F# - E - D - A
+      { notes: [{ str: 4, fret: 3 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 4, fret: 5 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 4, fret: 7 }], dur: 1.0, label: 'F#' },
+      { notes: [{ str: 4, fret: 5 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 4, fret: 3 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 3, fret: 2 }], dur: 1.0, label: 'A' }
+    ]
+  },
+  {
+    id: 'aar_swing_swing_full',
+    title: 'Swing, Swing (Shimmering Intro & Chorus)',
+    artist: 'The All-American Rejects',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner-Intermediate (Arpeggio + Chorus)',
+    tempo: 128,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Their breakout hit in native F# Major! Starts with the sparkling clean arpeggio intro, then kicks on overdrive for the F#5 → B5 → C#5 → B5 chorus.',
+    tips: 'Let the intro notes ring into each other like bells (frets 4, 6, 7 on D/G/B), then switch to chunky 2-finger power chords on the low strings for the chorus!',
+    tabColumns: [
+      // Shimmering clean arpeggio intro (F# -> B -> C# -> B)
+      { notes: [{ str: 2, fret: 4 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 3, fret: 6 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 4, fret: 7 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 3, fret: 6 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 2, fret: 4 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 3, fret: 6 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 4, fret: 7 }], dur: 1.0, label: 'F#' },
+
+      { notes: [{ str: 2, fret: 4 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 3, fret: 4 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 4, fret: 7 }], dur: 0.5, label: 'F#' },
+      { notes: [{ str: 3, fret: 4 }], dur: 0.5, label: 'B' },
+      { notes: [{ str: 2, fret: 6 }], dur: 0.5, label: 'G#' },
+      { notes: [{ str: 3, fret: 6 }], dur: 0.5, label: 'C#' },
+      { notes: [{ str: 4, fret: 6 }], dur: 1.0, label: 'F' },
+
+      // Overdrive Chorus: F#5 -> B5 -> C#5 -> B5
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 1.0, label: 'F#5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.5, label: 'B5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 0.5, label: 'C#5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.0, label: 'B5' }
+    ]
+  },
+  {
+    id: 'aar_it_ends_tonight_ballad',
+    title: 'It Ends Tonight (Ballad Arpeggio & Chorus)',
+    artist: 'The All-American Rejects',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (Clean Arpeggio)',
+    tempo: 86,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The emotional piano-to-guitar power ballad! Pick the gentle G → D → Em → C arpeggio intro, then strum full ringing chords on the soaring chorus.',
+    tips: 'Hold each open chord shape with your left hand while your right hand plucks the strings one by one so every note sustains smoothly.',
+    tabColumns: [
+      // Gentle G arpeggio
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 2, fret: 0 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      // D arpeggio
+      { notes: [{ str: 2, fret: 0 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A' },
+      { notes: [{ str: 4, fret: 3 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#' },
+      // Em arpeggio
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 2, fret: 2 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 4, fret: 0 }], dur: 0.5, label: 'B' },
+      // C arpeggio
+      { notes: [{ str: 1, fret: 3 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 2, fret: 2 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'C' },
+      // Full ringing chorus chords: G -> D -> Em -> C
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 3 }, { str: 5, fret: 3 }], dur: 2.0, label: 'G' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 2.0, label: 'D' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 2.0, label: 'Em' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'C' }
+    ]
+  },
+
+  // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS
   // =========================================================================
   {
