@@ -39,6 +39,7 @@ Designed to run natively in any modern browser with zero server dependencies, ho
   - *Boulevard of Broken Dreams* (Green Day)
   - *Overthinker* (Hudson Stone)
   - *All My Favorite Songs* (Weezer)
+  - *Low* (Cracker)
 - **Interactive Playhead**: Animated cursor follows notes with synchronized Web Audio guitar playback.
 - **Practice Controls**: Slow down tricky passages (0.5x, 0.75x, 1.0x, 1.25x), loop mode, and custom tab editor.
 

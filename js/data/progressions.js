@@ -4,6 +4,36 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'low_cracker_open_prog',
+    title: 'Low (Cracker — Open Alt-Rock Chords)',
+    subtitle: 'The iconic 90s alternative rock loop (D - C - E - G)',
+    key: 'G Major / D Mixolydian feel',
+    numerals: 'V - IV - VI - I (D - C - E - G)',
+    chords: ['D_maj', 'C_maj', 'E_maj', 'G_maj'],
+    tempo: 88,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'U', 'U', 'D', 'U'],
+    category: 'Indie & Alternative',
+    songs: ['Low - Cracker', 'Teen Angst (What the World Needs Now) vibe - Cracker', 'Lump vibe - The Presidents of the United States of America'],
+    theoryExplanation: 'Cracker locks into a hypnotic, gritty 4-chord cycle—D to C drops a whole step with classic rock swagger, then jumps unexpectedly to bright open E Major before resolving warmly into G. Every chord is in the Electric Dozen!'
+  },
+  {
+    id: 'low_cracker_power_prog',
+    title: 'Low (Cracker — Overdrive Power Chords)',
+    subtitle: 'Crunchy 90s electric guitar version (D5 - C5 - E5 - G5)',
+    key: 'G Major / E Rock',
+    numerals: 'V5 - IV5 - VI5 - I5 (Power)',
+    chords: ['D5_power', 'C5_power', 'E5_power', 'G5_power'],
+    tempo: 88,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'D', 'U', 'D', 'U'],
+    category: 'Rock & Punk',
+    songs: ['Low - Cracker', 'Plush vibe - Stone Temple Pilots', 'Man in the Box vibe - Alice in Chains'],
+    theoryExplanation: 'Swapping the open chords for punchy power chords (D5 → C5 → E5 → G5) lets you crank the overdrive and capture Johnny Hickman’s raw, distorted 1993 studio crunch.'
+  },
+  {
     id: 'gives_you_hell_aar_prog',
     title: 'Gives You Hell (The All-American Rejects)',
     subtitle: 'The bouncy I - V - vi - IV pop-rock hook in E Major (E5 - B5 - C#5 - A5)',

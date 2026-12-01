@@ -1479,6 +1479,154 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
+  // 🎸 CRACKER — "LOW" (1993 90s Alt-Rock Classic)
+  // =========================================================================
+  {
+    id: 'low_cracker_intro_riff',
+    title: 'Low (Intro & Chorus Lead Riff)',
+    artist: 'Cracker',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner-Intermediate (90s Alt-Rock Hook)',
+    tempo: 88,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Johnny Hickman’s unmistakable 90s alt-rock intro and chorus hook! Hammers 8→9 on the G string while letting the open B and high E strings ring out like a jangly drone, then hits the signature 8th-fret B-string bend hook.',
+    tips: 'Use your index finger on G-8 and middle finger to hammer onto G-9 (8h9). Keep your fingers arched so the open B (0) and high E (0) strings shimmer underneath!',
+    tabColumns: [
+      // Measure 1: 8h9 drone groove on G + open B/E
+      { notes: [{ str: 3, fret: 8 }, { str: 4, fret: 0 }], dur: 0.25, label: '8h' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.75, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: '9+0' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.25, label: '8h' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.75, label: '9' },
+      // Measure 2: Drone + B-string 8th-fret melodic hook
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: '9+0' },
+      { notes: [{ str: 4, fret: 8 }], dur: 1.0, label: 'G (8b)' },
+      { notes: [{ str: 3, fret: 9 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'D#' },
+      // Measure 3: 7h9 gritty turnaround pass
+      { notes: [{ str: 3, fret: 7 }], dur: 0.25, label: '7h' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.75, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.5, label: '9' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.25, label: '7h' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }], dur: 0.75, label: '9' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: '9+0' },
+      // Measure 4: High G hook resolution
+      { notes: [{ str: 4, fret: 8 }], dur: 1.0, label: 'G (8b)' },
+      { notes: [{ str: 4, fret: 8 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 3, fret: 9 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 3, fret: 7 }], dur: 1.0, label: 'D' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' }
+    ]
+  },
+  {
+    id: 'low_cracker_chords_groove',
+    title: 'Low (Full Song Rhythm — D → C → E → G)',
+    artist: 'Cracker',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (Open & Power Chords)',
+    tempo: 88,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The complete driving 90s rhythm guitar part for "Low"! Starts with the jangling open-chord verse (D → C → E → G), then kicks into crunchy electric power chords (D5 → C5 → E5 → G5) for the chorus.',
+    tips: 'Lock into the steady 88 BPM groove: accentuate Beat 1 on each chord change. On the chorus power chords, slide your 2-finger shape smoothly from D5 (fret 5 on A) down to C5 (fret 3 on A), then hit open E5 and G5!',
+    tabColumns: [
+      // Verse (Open Chords): D -> C -> E -> G
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 1.0, label: 'D' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 1.0, label: 'D' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 0.5, label: 'D' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 1.5, label: 'D' },
+
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 1.0, label: 'C' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 0.5, label: 'C' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 1.5, label: 'C' },
+
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.0, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 1.5, label: 'E' },
+
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 1.0, label: 'G' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 1.0, label: 'G' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 1.5, label: 'G' },
+
+      // Chorus (Crunchy Power Chords): D5 -> C5 -> E5 -> G5
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 1.0, label: 'D5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 0.5, label: 'D5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 1.0, label: 'D5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 1.0, label: 'D5' },
+
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 1.0, label: 'G5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 1.0, label: 'G5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 1.0, label: 'G5' }
+    ]
+  },
+  {
+    id: 'low_cracker_single_string',
+    title: 'Low (1-String Super Beginner Groove)',
+    artist: 'Cracker',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    stringTarget: 'Low 6th String (E)',
+    tempo: 88,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Play along with the entire Cracker classic on just the thickest 6th string! Follows the driving D → C → E → G bassline across frets 10 → 8 → 0 → 3.',
+    tips: 'Slide one finger along the 6th string: start high at fret 10 (D), slide down two frets to 8 (C), let the open 0 (E) boom, then grab fret 3 (G)!',
+    tabColumns: [
+      // Measure 1: 10 (D)
+      { notes: [{ str: 0, fret: 10 }], dur: 1.0, label: '10 (D)' },
+      { notes: [{ str: 0, fret: 10 }], dur: 0.5, label: '10 (D)' },
+      { notes: [{ str: 0, fret: 10 }], dur: 0.5, label: '10 (D)' },
+      { notes: [{ str: 0, fret: 10 }], dur: 1.0, label: '10 (D)' },
+      { notes: [{ str: 0, fret: 10 }], dur: 1.0, label: '10 (D)' },
+      // Measure 2: 8 (C)
+      { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: '8 (C)' },
+      { notes: [{ str: 0, fret: 8 }], dur: 0.5, label: '8 (C)' },
+      { notes: [{ str: 0, fret: 8 }], dur: 0.5, label: '8 (C)' },
+      { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: '8 (C)' },
+      { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: '8 (C)' },
+      // Measure 3: 0 (E)
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      // Measure 4: 3 (G)
+      { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: '3 (G)' }
+    ]
+  },
+
+  // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS
   // =========================================================================
   {
