@@ -455,6 +455,97 @@
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+/* Interactive Chord Charts Strip inside Tab Player */
+.tab-chords-panel {
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.tab-chords-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.tab-chords-title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+  letter-spacing: 0.02em;
+}
+
+.tab-chords-hint {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.tab-chords-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-cyan) var(--bg-secondary);
+}
+
+.tab-chord-mini-card {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #0b1120;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.45rem 0.5rem 0.3rem;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  transition: all 0.16s ease-out;
+}
+
+.tab-chord-mini-card:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+.tab-chord-mini-card.active-chord {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.14);
+  box-shadow: 0 0 16px var(--accent-cyan-glow);
+  transform: translateY(-2px);
+}
+
+.tab-chord-mini-card.strumming {
+  transform: scale(0.96);
+  border-color: var(--accent-amber);
+}
+
+.tab-chord-mini-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #f8fafc;
+  margin-bottom: 0.1rem;
+}
+
+.tab-chord-mini-card.active-chord .tab-chord-mini-name {
+  color: var(--accent-cyan);
+}
+
+.tab-chord-mini-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Live Synced Lyric & Section Cue Banner */
 .tab-lyric-banner {
   display: flex;

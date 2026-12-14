@@ -4,7 +4,46 @@
  */
 
 import { TAB_PRESETS, TAB_CATEGORIES } from '../data/tabs.js';
+import { CHORDS } from '../data/chords.js';
+import { renderChordSvg } from './chord-diagram.js';
 import { guitarSynth } from '../audio/synth.js';
+
+// Map normalized chord label tokens to CHORDS ids
+const CHORD_LABEL_ALIAS = {
+  'E': 'E_maj', 'EM': 'Em_min', 'A': 'A_maj', 'AM': 'Am_min',
+  'D': 'D_maj', 'DM': 'Dm_min', 'C': 'C_maj', 'G': 'G_maj',
+  'F': 'F_easy', 'FMAJ7': 'F_easy', 'FMAJ7/F': 'F_easy',
+  'E7': 'E7_dom', 'A7': 'A7_dom', 'D7': 'D7_dom', 'B7': 'B7_dom',
+  'G#7': 'Gs7_dom', 'AB7': 'Gs7_dom',
+  'C#M': 'Csm_voiced', 'F#M': 'Fsm_min', 'B': 'B_easy',
+  'CADD9': 'Cadd9_col', 'DSUS4': 'Dsus4_col', 'ASUS2': 'Asus2_col',
+  'E5': 'E5_power', 'A5': 'A5_power', 'D5': 'D5_power',
+  'G5': 'G5_power', 'C5': 'C5_power', 'F5': 'F5_power',
+  'F#5': 'Fs5_power', 'GB5': 'Fs5_power',
+  'AB5': 'Ab5_power', 'G#5': 'Ab5_power',
+  'BB5': 'Bb5_power', 'A#5': 'Bb5_power',
+  'B5': 'B5_power', 'C#5': 'Cs5_power', 'DB5': 'Db5_power',
+  'EB5': 'Eb5_power', 'D#5': 'Eb5_power'
+};
+
+const CHORD_BY_ID = new Map(CHORDS.map(c => [c.id, c]));
+
+function matchColumnChordId(col) {
+  if (!col || !col.label) return null;
+  const raw = col.label.trim();
+  const token = raw
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\b(chug|bass|oct|open)\b/gi, '')
+    .trim()
+    .toUpperCase();
+  if (!token) return null;
+
+  const isMultiNote = col.notes && col.notes.length >= 2;
+  const hasExplicitQuality = /(M|5|7|SUS|ADD|MAJ)$/.test(token) && token.length >= 2;
+  if (!isMultiNote && !hasExplicitQuality) return null;
+
+  return CHORD_LABEL_ALIAS[token] || null;
+}
 
 export class TabViewer {
   constructor(containerEl) {
@@ -81,6 +120,15 @@ export class TabViewer {
           </div>
           <p class="tab-desc" id="tab-desc">${this.currentPreset.description}</p>
           <div class="tab-tip-badge" id="tab-tip"><strong>💡 How to play:</strong> ${this.currentPreset.tips}</div>
+        </div>
+
+        <!-- Interactive Chord Charts Strip (auto-shown for chord & power-chord songs) -->
+        <div class="tab-chords-panel" id="tab-chords-panel" style="display: none;">
+          <div class="tab-chords-header">
+            <span class="tab-chords-title">🎸 Chords Used in This Song</span>
+            <span class="tab-chords-hint">Click any diagram to hear it • Highlights live as you play</span>
+          </div>
+          <div class="tab-chords-grid" id="tab-chords-grid"></div>
         </div>
 
         <!-- Live Synced Lyric & Section Cue Banner (auto-shown when tab has lyrics/sections) -->
@@ -287,7 +335,78 @@ export class TabViewer {
     });
 
     sheet.appendChild(columnsWrap);
+    this.renderTabChords();
     this.updateLyricBanner();
+  }
+
+  renderTabChords() {
+    const panel = this.container.querySelector('#tab-chords-panel');
+    const grid = this.container.querySelector('#tab-chords-grid');
+    if (!panel || !grid) return;
+
+    const seenIds = [];
+    const seenSet = new Set();
+
+    if (Array.isArray(this.currentPreset.chords)) {
+      this.currentPreset.chords.forEach(cid => {
+        if (CHORD_BY_ID.has(cid) && !seenSet.has(cid)) {
+          seenSet.add(cid);
+          seenIds.push(cid);
+        }
+      });
+    }
+
+    this.colChordIds = this.tabColumns.map(col => {
+      const cid = matchColumnChordId(col);
+      if (cid && CHORD_BY_ID.has(cid) && !seenSet.has(cid)) {
+        seenSet.add(cid);
+        seenIds.push(cid);
+      }
+      return cid;
+    });
+
+    if (seenIds.length === 0) {
+      panel.style.display = 'none';
+      grid.innerHTML = '';
+      return;
+    }
+
+    panel.style.display = 'block';
+    grid.innerHTML = '';
+
+    seenIds.forEach(cid => {
+      const chord = CHORD_BY_ID.get(cid);
+      if (!chord) return;
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'tab-chord-mini-card';
+      card.dataset.chordId = cid;
+      card.title = `Click to strum ${chord.name}`;
+      card.innerHTML = `
+        <span class="tab-chord-mini-name">${chord.shortName}</span>
+        <div class="tab-chord-mini-svg">${renderChordSvg(chord, { width: 122, height: 146 })}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        guitarSynth.playChord(chord.frets);
+        card.classList.add('strumming');
+        setTimeout(() => card.classList.remove('strumming'), 260);
+      });
+
+      grid.appendChild(card);
+    });
+
+    this.updateActiveChordHighlight();
+  }
+
+  updateActiveChordHighlight() {
+    const grid = this.container.querySelector('#tab-chords-grid');
+    if (!grid || !this.colChordIds) return;
+    const activeCid = this.colChordIds[this.currentColIndex] || null;
+    grid.querySelectorAll('.tab-chord-mini-card').forEach(card => {
+      card.classList.toggle('active-chord', card.dataset.chordId === activeCid);
+    });
   }
 
   updateLyricBanner() {
@@ -478,6 +597,7 @@ export class TabViewer {
         colEl.classList.remove('active-col');
       }
     });
+    this.updateActiveChordHighlight();
     this.updateLyricBanner();
   }
 }
