@@ -89,25 +89,6 @@ export class TabViewer {
               `).join('')}
             </select>
           </div>
-
-          <div class="tab-transport">
-            <button id="btn-tab-play" class="btn btn-primary">
-              <span class="btn-icon">▶</span> <span class="btn-text">Play Tab</span>
-            </button>
-            <button id="btn-tab-rewind" class="btn btn-outline" title="Rewind to start">⏮</button>
-            
-            <div class="speed-control-group">
-              <span class="control-label">Speed:</span>
-              <div class="btn-group">
-                <button class="btn btn-sm btn-speed" data-speed="0.5">0.5x (Practice)</button>
-                <button class="btn btn-sm btn-speed" data-speed="0.75">0.75x</button>
-                <button class="btn btn-sm btn-speed active" data-speed="1.0">1.0x</button>
-                <button class="btn btn-sm btn-speed" data-speed="1.25">1.25x</button>
-              </div>
-            </div>
-
-            <button id="btn-tab-loop" class="btn btn-sm btn-outline active" title="Toggle Loop">🔁 Loop: ON</button>
-          </div>
         </div>
 
         <!-- Riff Info & Tips Banner -->
@@ -154,6 +135,28 @@ export class TabViewer {
               <button id="btn-load-custom-tab" class="btn btn-sm btn-accent mt-2">Load Custom Tab</button>
             </div>
           </details>
+        </div>
+
+        <!-- Floating Sticky Playback Dock -->
+        <div class="floating-playback-dock" role="region" aria-label="Tab Playback Controls">
+          <div class="tab-transport">
+            <button id="btn-tab-play" class="btn btn-primary">
+              <span class="btn-icon">▶</span> <span class="btn-text">Play Tab</span>
+            </button>
+            <button id="btn-tab-rewind" class="btn btn-outline" title="Rewind to start">⏮</button>
+            
+            <div class="speed-control-group">
+              <span class="control-label">Speed:</span>
+              <div class="btn-group">
+                <button class="btn btn-sm btn-speed" data-speed="0.5">0.5x</button>
+                <button class="btn btn-sm btn-speed" data-speed="0.75">0.75x</button>
+                <button class="btn btn-sm btn-speed active" data-speed="1.0">1.0x</button>
+                <button class="btn btn-sm btn-speed" data-speed="1.25">1.25x</button>
+              </div>
+            </div>
+
+            <button id="btn-tab-loop" class="btn btn-sm btn-outline active" title="Toggle Loop">🔁 Loop: ON</button>
+          </div>
         </div>
       </div>
     `;

@@ -47,27 +47,6 @@ export class ProgressionPlayer {
               <option value="custom">✨ Custom Progression Builder</option>
             </select>
           </div>
-
-          <div class="transport-controls">
-            <button id="btn-play-progression" class="btn btn-primary btn-lg">
-              <span class="btn-icon">▶</span> <span class="btn-text">Play Progression</span>
-            </button>
-            <div class="tempo-control-group">
-              <label for="tempo-slider" class="tempo-label">Tempo: <span id="tempo-val">${this.tempo}</span> BPM</label>
-              <input type="range" id="tempo-slider" min="50" max="170" value="${this.tempo}" class="slider">
-            </div>
-            <div class="drum-mode-group">
-              <label for="drum-select" class="form-label">Backing Beat:</label>
-              <select id="drum-select" class="form-select form-select-sm">
-                <option value="rock_standard">🥁 Rock 4/4 Beat</option>
-                <option value="shuffle">🎷 Blues Shuffle</option>
-                <option value="half_time">🔥 Heavy Half-Time</option>
-                <option value="pop_groove">✨ Pop Groove</option>
-                <option value="metronome">⏱️ Metronome Click</option>
-                <option value="none">🔇 Guitar Only</option>
-              </select>
-            </div>
-          </div>
         </div>
 
         <!-- Visual Rhythm & Strum Guide Bar -->
@@ -125,6 +104,30 @@ export class ProgressionPlayer {
             <ul id="famous-songs-list" class="songs-list">
               ${this.currentProgression.songs.map(s => `<li>${s}</li>`).join('')}
             </ul>
+          </div>
+        </div>
+
+        <!-- Floating Sticky Playback Dock -->
+        <div class="floating-playback-dock" role="region" aria-label="Progression Playback Controls">
+          <div class="transport-controls">
+            <button id="btn-play-progression" class="btn btn-primary">
+              <span class="btn-icon">▶</span> <span class="btn-text">Play Progression</span>
+            </button>
+            <div class="tempo-control-group">
+              <label for="tempo-slider" class="tempo-label">Tempo: <span id="tempo-val">${this.tempo}</span> BPM</label>
+              <input type="range" id="tempo-slider" min="50" max="170" value="${this.tempo}" class="slider">
+            </div>
+            <div class="drum-mode-group">
+              <label for="drum-select" class="form-label">Beat:</label>
+              <select id="drum-select" class="form-select form-select-sm">
+                <option value="rock_standard">🥁 Rock 4/4 Beat</option>
+                <option value="shuffle">🎷 Blues Shuffle</option>
+                <option value="half_time">🔥 Heavy Half-Time</option>
+                <option value="pop_groove">✨ Pop Groove</option>
+                <option value="metronome">⏱️ Metronome Click</option>
+                <option value="none">🔇 Guitar Only</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
