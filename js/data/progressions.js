@@ -4,6 +4,36 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'blind_korn_prog',
+    title: 'Blind (Korn — Heavy Nu-Metal Groove)',
+    subtitle: 'The iconic chromatic Phrygian power riff (E5 - F5 - G5 - F#5)',
+    key: 'E Phrygian (6-String Standard Adaptation)',
+    numerals: 'i - bII - bIII - II (Power)',
+    chords: ['E5_power', 'F5_power', 'G5_power', 'Fs5_power'],
+    tempo: 95,
+    beatsPerChord: 4,
+    drumPattern: 'half_time',
+    strumPattern: ['D', 'D', 'D', 'D'],
+    category: 'Rock & Punk',
+    songs: ['Blind - Korn', 'Freak on a Leash vibe - Korn', 'Break Stuff vibe - Limp Bizkit'],
+    theoryExplanation: 'Korn originally recorded "Blind" on 7-string guitars tuned to A Standard, but the exact same fret shapes transfer 1-to-1 onto your 6th and 5th strings! Sliding a single half-step from E5 (fret 0) to F5 (fret 1) creates that signature dark, menacing nu-metal crunch.'
+  },
+  {
+    id: 'coming_undone_korn_prog',
+    title: 'Coming Undone (Korn — Stomp & Chorus Groove)',
+    subtitle: 'The dark Phrygian stomp-clap anthem (D5 - Eb5 - C5 - D5)',
+    key: 'D Phrygian',
+    numerals: 'i - bII - bVII - i (Power)',
+    chords: ['D5_power', 'Eb5_power', 'C5_power', 'D5_power'],
+    tempo: 76,
+    beatsPerChord: 4,
+    drumPattern: 'half_time',
+    strumPattern: ['D', 'D', 'D', 'D'],
+    category: 'Rock & Punk',
+    songs: ['Coming Undone - Korn', 'We Will Rock You (metal stomp vibe) - Queen', 'Twisted Transistor vibe - Korn'],
+    theoryExplanation: 'Built on a crushing half-time "stomp-stomp-clap" beat! Moving just one fret up from D5 to Eb5 (the flat-2nd Phrygian interval) creates instant heavy tension before dropping down to C5 and slamming back home to D5.'
+  },
+  {
     id: 'low_cracker_open_prog',
     title: 'Low (Cracker — Open Alt-Rock Chords)',
     subtitle: 'The iconic 90s alternative rock loop (D - C - E - G)',

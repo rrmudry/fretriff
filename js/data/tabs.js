@@ -1627,6 +1627,220 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
+  // 🤘 KORN (NU-METAL CLASSICS — 6-STRING STANDARD ADAPTATIONS)
+  // =========================================================================
+  {
+    id: 'blind_korn_main_riff',
+    title: 'Blind ("Are You Ready?!" Main Heavy Riff)',
+    artist: 'Korn',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Heavy Power Riff)',
+    tempo: 95,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E — 6-String Adaptation)',
+    description: 'The iconic nu-metal anthem from Korn\'s 1994 debut! Opens with the eerie dissonant chime, builds through the palm-muted 0-2-0-3 "Are You Ready?!" pulse, and drops into the crushing chromatic power-chord groove.',
+    tips: 'Korn plays this on the bottom two strings of a 7-string in A Standard, so the exact same fret shapes transfer 1-to-1 onto your 6th (Low E) and 5th (A) strings! Crank Overdrive and palm-mute the chugs.',
+    tabColumns: [
+      // Intro: Eerie dissonant minor-2nd chime stabs
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 10 }], dur: 1.0, label: 'Chime' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 10 }], dur: 1.0, label: 'Chime' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 10 }], dur: 1.0, label: 'Chime' },
+      { notes: [{ str: 3, fret: 9 }, { str: 4, fret: 10 }], dur: 1.0, label: 'Chime' },
+      // "Are You Ready?!" Palm-Muted Build-Up: 0-2-0-3-0-2-0-3
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5 (PM)' },
+      // Main Heavy Drop Groove (Bar 1)
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+      // Main Heavy Drop Groove (Bar 2)
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+      { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5' },
+      { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' }
+    ]
+  },
+  {
+    id: 'blind_korn_single_string',
+    title: 'Blind (1-String Super Beginner Chug)',
+    artist: 'Korn',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    stringTarget: 'Low 6th String (E)',
+    tempo: 95,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Play Korn\'s "Blind" on just the thickest 6th string! Covers both the iconic 0-2-0-3 "Are You Ready?!" build-up and the crushing 0-0-1 / 0-0-2-3 main riff.',
+    tips: 'Use index on fret 1, middle on fret 2, and ring on fret 3—or slide one finger cleanly! Rest your picking palm lightly on the bridge for a tight metal chug.',
+    tabColumns: [
+      // Build-up: 0-2-0-3 x2
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 2 }], dur: 0.5, label: '2 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 2 }], dur: 0.5, label: '2 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3 (PM)' },
+      // Main Riff Bar 1: 0-0 - 1 - 0-0-2-3
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 1 }], dur: 0.5, label: '1' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [{ str: 0, fret: 2 }], dur: 0.5, label: '2' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3' },
+      // Main Riff Bar 2: 0-0 - 1 - 3-2-1-0
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [], dur: 0.5, label: 'X' },
+      { notes: [{ str: 0, fret: 1 }], dur: 0.5, label: '1' },
+      { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3' },
+      { notes: [{ str: 0, fret: 2 }], dur: 0.5, label: '2' },
+      { notes: [{ str: 0, fret: 1 }], dur: 0.5, label: '1' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0' }
+    ]
+  },
+  {
+    id: 'coming_undone_korn_riff',
+    title: 'Coming Undone (Stomp Verse & Heavy Chorus)',
+    artist: 'Korn',
+    tabCategory: 'riffs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (Heavy Stomp Groove)',
+    tempo: 76,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E — 6-String Adaptation)',
+    description: 'Korn\'s massive stadium-stomp anthem! Starts with the tight palm-muted "stomp-stomp, pause" verse chug ("Keep holding on...") and explodes into the heavy D5 → Eb5 → C5 chorus power chords.',
+    tips: 'Feel the "We Will Rock You" stomp-stomp-CLAP rhythm! Mute the open E5 double-hits tightly on beats 1 and 3, leaving space for the clap, then let the chorus power chords ring out huge on the A & D strings.',
+    tabColumns: [
+      // Verse Stomp ("Keep holding on..."): stomp-stomp (clap) x3 + chromatic F5-E5 hit
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      // Chorus ("Wait, I'm coming undone!"): D5 -> Eb5 -> C5 -> D5 (concert pitch)
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 1.0, label: 'D5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 1.0, label: 'D5' },
+      { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+      { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+      { notes: [{ str: 1, fret: 5 }, { str: 2, fret: 7 }], dur: 2.0, label: 'D5' }
+    ]
+  },
+  {
+    id: 'coming_undone_korn_chorus_lead',
+    title: 'Coming Undone (Chorus Melody Hook — Original Pitch)',
+    artist: 'Korn',
+    tabCategory: 'solos',
+    stringCategory: 'single_string',
+    difficulty: 'Beginner (Lead Melody)',
+    stringTarget: '3rd String (G)',
+    tempo: 76,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The haunting, melancholic lead melody from the chorus ("Wait, I\'m coming undone... What looks so strong, so delicate") played at original concert pitch on the G string!',
+    tips: 'Every note sits right on the 3rd (G) string: 12 (G) → 7-7 (D) → 8-8 (Eb) → 10-8 (F-Eb), then drop down to fret 5 (C) on the final line. Add slight finger vibrato on fret 12!',
+    tabColumns: [
+      // Phrase 1: "Wait, I'm coming undone"
+      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)' },
+      // Phrase 2: "Irate, I'm coming undone"
+      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)' },
+      // Phrase 3: "Too late, I'm coming undone"
+      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)' },
+      // Phrase 4: "What looks so strong, so delicate"
+      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)' },
+      { notes: [{ str: 3, fret: 5 }], dur: 2.0, label: 'C (5)' }
+    ]
+  },
+  {
+    id: 'coming_undone_korn_single_string',
+    title: 'Coming Undone (1-String Super Beginner Stomp)',
+    artist: 'Korn',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    stringTarget: 'Low 6th String (E)',
+    tempo: 76,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Play the entire "Coming Undone" stomp-clap verse and heavy chorus on just the thickest 6th string! Heavy, rhythmic, and super fun on day one.',
+    tips: 'Stomp-stomp (0-0), pause for the clap, repeat! In the chorus, slide smoothly between 0 (E), 1 (F), and 3 (G) on the 6th string.',
+    tabColumns: [
+      // Verse Stomp: 0-0 (CLAP) x3 + 1-0 (CLAP)
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0 (PM)' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      { notes: [{ str: 0, fret: 1 }], dur: 0.5, label: '1' },
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0' },
+      { notes: [], dur: 1.0, label: 'CLAP' },
+      // Chorus: 0 -> 1 -> 3 -> 0
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0 (E)' },
+      { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: '1 (F)' },
+      { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: '1 (F)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: '3 (G)' },
+      { notes: [{ str: 0, fret: 0 }], dur: 2.0, label: '0 (E)' }
+    ]
+  },
+
+  // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS
   // =========================================================================
   {

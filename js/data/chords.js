@@ -419,6 +419,19 @@ export const CHORDS = [
     baseFret: 1,
     tip: '4th fret on 5th (A) string. Slide from C5 or down to Bb5!'
   },
+  {
+    id: 'Eb5_power',
+    name: 'Eb5 / D#5 Power Chord',
+    shortName: 'Eb5',
+    category: ['power_chords'],
+    difficulty: 'Beginner (2 Fingers)',
+    frets: [-1, 6, 8, 8, -1, -1],
+    fingers: [-1, 1, 3, 4, -1, -1],
+    rootString: 1,
+    notesSpelled: ['X', 'Eb', 'Bb', 'Eb', 'X', 'X'],
+    baseFret: 6,
+    tip: '6th fret on 5th (A) string. Creates that dark, tense half-step crunch next to D5 (heard in Korn\'s "Coming Undone")!'
+  },
 
   // =========================================================================
   // ✨ EASY F, C#m, F#m, B & COLOR CHORDS
