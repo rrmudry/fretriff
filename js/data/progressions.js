@@ -4,6 +4,21 @@
 
 export const PROGRESSIONS = [
   {
+    id: 'man_who_sold_the_world_nirvana_prog',
+    title: 'The Man Who Sold the World (Nirvana — Easy Unplugged Chords)',
+    subtitle: 'The haunting MTV Unplugged verse loop (A - Dm - A - F - C - A - Dm - C)',
+    key: 'D Minor (Unplugged: 1/2 Step Down Eb)',
+    numerals: 'V - i - V - bIII - bVII - V - i - bVII',
+    chords: ['A_maj', 'Dm_min', 'A_maj', 'F_easy', 'C_maj', 'A_maj', 'Dm_min', 'C_maj'],
+    tempo: 115,
+    beatsPerChord: 4,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'U', 'U', 'D', 'U'],
+    category: 'Indie & Alternative',
+    songs: ['The Man Who Sold the World - Nirvana (MTV Unplugged)', 'The Man Who Sold the World - David Bowie', 'About a Girl vibe - Nirvana'],
+    theoryExplanation: 'Kurt Cobain uses just four beginner open chords (A, Dm, F, C) to create a hypnotic, eerie mood! Starting on bright A Major (V) and dropping into dark D minor (i) immediately sets that signature haunting tension.'
+  },
+  {
     id: 'blind_korn_prog',
     title: 'Blind (Korn — Heavy Nu-Metal Groove)',
     subtitle: 'The iconic chromatic Phrygian power riff (E5 - F5 - G5 - F#5)',

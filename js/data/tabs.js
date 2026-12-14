@@ -1841,6 +1841,141 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
+  // 🎸 NIRVANA — MTV UNPLUGGED (COMPLETE EASY SONG)
+  // =========================================================================
+  {
+    id: 'man_who_sold_the_world_complete',
+    title: 'The Man Who Sold the World (Complete Easy Song — Intro, Verse, Chorus & Outro)',
+    artist: 'Nirvana (MTV Unplugged)',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (Complete Song — Open Chords + Riff)',
+    tempo: 115,
+    timeSignature: '4/4',
+    tuning: 'Standard (Tune 1/2 Step Down Eb for Album Pitch)',
+    description: 'The complete easy beginner arrangement of Nirvana\'s iconic MTV Unplugged cover! Plays the famous intro riff, full Verse 1 ("We passed upon the stairs..."), Chorus ("Oh no, not me..."), interlude riff, and Kurt\'s haunting outro solo using easy open chords (A, Dm, F, C, Bb5).',
+    tips: 'Play the intro riff on the G string (2-2-2-0-2-3-2-0) landing on D-3. For the verse & chorus, use easy open A, Dm, easy F (xx3210), C, and 2-finger Bb5 (x133xx) with steady down-up strumming!',
+    tabColumns: [
+      // INTRO RIFF (x2)
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', section: 'INTRO RIFF (Play 2x)', lyric: '(iconic' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'intro' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'riff' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G', lyric: 'on' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'the' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb', lyric: 'G' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'string' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G', lyric: '→' },
+      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'F (D-3)', lyric: 'D-3!)' },
+
+      // VERSE 1 — Line 1: "We passed upon the stairs, we spoke of was and when"
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', section: 'VERSE 1 (Line 1)', lyric: 'We passed up-' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', lyric: 'on the stairs,' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.0, label: 'Dm', lyric: 'we spoke of' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.0, label: 'Dm', lyric: 'was and when' },
+
+      // VERSE 1 — Line 2: "Although I wasn't there, he said I was his friend"
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', section: 'VERSE 1 (Line 2)', lyric: 'Although I' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', lyric: 'wasn\'t there,' },
+      { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'F (Easy)', lyric: 'he said I' },
+      { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'F (Easy)', lyric: 'was his friend' },
+
+      // VERSE 1 — Line 3: "Which came as a surprise, I spoke into his eyes"
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', section: 'VERSE 1 (Line 3)', lyric: 'Which came as' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', lyric: 'a surprise,' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', lyric: 'I spoke in-' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 2.0, label: 'A', lyric: 'to his eyes' },
+
+      // VERSE 1 — Line 4: "I thought you died alone, a long long time ago"
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.0, label: 'Dm', section: 'VERSE 1 (Line 4)', lyric: 'I thought you' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.0, label: 'Dm', lyric: 'died alone,' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', lyric: 'a long, long' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', lyric: 'time ago...' },
+
+      // CHORUS — Part 1: "Oh no, not me, we never lost control"
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', section: 'CHORUS (Part 1)', lyric: 'Oh no,' },
+      { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'F (Easy)', lyric: 'not me,' },
+      { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 2.0, label: 'Bb5', lyric: 'we never' },
+      { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'F (Easy)', lyric: 'lost control' },
+
+      // CHORUS — Part 2: "You're face to face, with the man who sold the world"
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 1 }], dur: 2.0, label: 'C', section: 'CHORUS (Part 2)', lyric: 'You\'re face' },
+      { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 2 }, { str: 4, fret: 1 }, { str: 5, fret: 0 }], dur: 2.0, label: 'F (Easy)', lyric: 'to face,' },
+      { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 1.5, label: 'Bb5', lyric: 'with the man' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }], dur: 1.5, label: 'A', lyric: 'who sold' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.0, label: 'Dm', lyric: 'the world!' },
+
+      // INTERLUDE RIFF (Returns after Chorus)
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', section: 'INTERLUDE RIFF', lyric: '(main' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'riff' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'returns' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G', lyric: 'between' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'verses' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: 'Bb', lyric: 'and' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: 'A', lyric: 'choruses' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G', lyric: '→' },
+      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'F (D-3)', lyric: 'hold!)' },
+
+      // OUTRO SOLO (Kurt's Haunting Unplugged Melody)
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: 'F (10)', section: 'OUTRO SOLO (Unplugged Finale)', lyric: '(haunting' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: 'G (12)', lyric: 'outro' },
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: 'F (10)', lyric: 'solo' },
+      { notes: [{ str: 3, fret: 14 }], dur: 1.5, label: 'A (14)', lyric: 'soars' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.75, label: 'F (10)', lyric: 'high,' },
+      { notes: [{ str: 3, fret: 12 }], dur: 0.75, label: 'G (12)', lyric: 'then' },
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: 'F (10)', lyric: 'walks' },
+      { notes: [{ str: 2, fret: 10 }], dur: 1.0, label: 'C (D-10)', lyric: 'down' },
+      { notes: [{ str: 2, fret: 7 }], dur: 1.0, label: 'A (D-7)', lyric: 'to' },
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 1 }], dur: 2.5, label: 'Dm', lyric: 'finish!)' }
+    ]
+  },
+  {
+    id: 'man_who_sold_the_world_riff_easy',
+    title: 'The Man Who Sold the World (Iconic Intro & Outro Riff — Super Easy)',
+    artist: 'Nirvana (MTV Unplugged)',
+    tabCategory: 'single_string',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1–2 Strings)',
+    stringTarget: '3rd String (G) & 4th String (D)',
+    tempo: 115,
+    timeSignature: '4/4',
+    tuning: 'Standard (Tune 1/2 Step Down Eb for Album Pitch)',
+    description: 'Master the most recognizable acoustic riff of the 90s! Plays the hypnotic 2-2-2-0-2-3-2-0 → 3 main hook twice, followed by the soaring G-string outro melody.',
+    tips: 'Use your index finger on fret 2 and middle finger on fret 3 of the G string, then drop your ring finger onto fret 3 of the D string. Smooth and spooky!',
+    tabColumns: [
+      // Intro Riff (Time 1)
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', section: 'MAIN RIFF (Time 1)', lyric: '2' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2h' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: '3 (Bb)', lyric: '3p' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
+      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'D-3 (F)', lyric: '(land on D-3)' },
+      // Intro Riff (Time 2)
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', section: 'MAIN RIFF (Time 2)', lyric: '2' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2h' },
+      { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: '3 (Bb)', lyric: '3p' },
+      { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
+      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'D-3 (F)', lyric: '(into Verse!)' },
+      // Outro Solo Hook (Single-String Crawl)
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', section: 'OUTRO MELODY (G String)', lyric: '10' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: '12 (G)', lyric: '12' },
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', lyric: '10' },
+      { notes: [{ str: 3, fret: 14 }], dur: 1.5, label: '14 (A)', lyric: '14!' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.75, label: '10 (F)', lyric: '10' },
+      { notes: [{ str: 3, fret: 12 }], dur: 0.75, label: '12 (G)', lyric: '12' },
+      { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', lyric: '10' },
+      { notes: [{ str: 2, fret: 10 }], dur: 1.0, label: 'D-10', lyric: 'D-10' },
+      { notes: [{ str: 2, fret: 7 }], dur: 1.5, label: 'D-7 (A)', lyric: 'D-7 (fade)' }
+    ]
+  },
+
+  // =========================================================================
   // 🏋️ DAILY BEGINNER DRILLS & WARM-UPS
   // =========================================================================
   {
