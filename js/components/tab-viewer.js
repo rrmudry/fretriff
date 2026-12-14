@@ -83,6 +83,12 @@ export class TabViewer {
           <div class="tab-tip-badge" id="tab-tip"><strong>💡 How to play:</strong> ${this.currentPreset.tips}</div>
         </div>
 
+        <!-- Live Synced Lyric & Section Cue Banner (auto-shown when tab has lyrics/sections) -->
+        <div class="tab-lyric-banner" id="tab-lyric-banner" style="display: none;">
+          <span class="tab-live-section-badge" id="tab-live-section">SECTION</span>
+          <div class="tab-live-lyric-line" id="tab-live-lyric"></div>
+        </div>
+
         <!-- The 6-String Tab Sheet Display -->
         <div class="tab-sheet-scroll-container" id="tab-sheet-container">
           <div class="tab-sheet" id="tab-sheet">
@@ -180,15 +186,48 @@ export class TabViewer {
     const stringLabels = ['e', 'B', 'G', 'D', 'A', 'E'];
     const stringIndices = [5, 4, 3, 2, 1, 0];
 
+    const hasLabels = this.tabColumns.some(col => col.label);
+    const hasSections = this.tabColumns.some(col => col.section);
+    const hasLyrics = this.tabColumns.some(col => col.lyric);
+
+    // Precompute section membership for each column (for live lyric banner)
+    let activeSection = '';
+    this.colSectionMap = this.tabColumns.map(col => {
+      if (col.section) activeSection = col.section;
+      return activeSection;
+    });
+
     // Left String Header Column
     const headerCol = document.createElement('div');
     headerCol.className = 'tab-string-labels';
+
+    if (hasSections) {
+      const secSpacer = document.createElement('div');
+      secSpacer.className = 'tab-header-spacer tab-section-spacer';
+      secSpacer.textContent = 'PART';
+      headerCol.appendChild(secSpacer);
+    }
+    if (hasLabels) {
+      const lblSpacer = document.createElement('div');
+      lblSpacer.className = 'tab-header-spacer tab-label-spacer';
+      lblSpacer.textContent = 'NOTE';
+      headerCol.appendChild(lblSpacer);
+    }
+
     stringLabels.forEach((label) => {
       const lineLabel = document.createElement('div');
       lineLabel.className = 'tab-line-label';
       lineLabel.textContent = label;
       headerCol.appendChild(lineLabel);
     });
+
+    if (hasLyrics) {
+      const lyrSpacer = document.createElement('div');
+      lyrSpacer.className = 'tab-header-spacer tab-lyric-spacer';
+      lyrSpacer.textContent = 'LYRIC';
+      headerCol.appendChild(lyrSpacer);
+    }
+
     sheet.appendChild(headerCol);
 
     // Render Note Columns
@@ -197,8 +236,24 @@ export class TabViewer {
 
     this.tabColumns.forEach((col, cIdx) => {
       const colEl = document.createElement('div');
-      colEl.className = `tab-column ${cIdx === this.currentColIndex ? 'active-col' : ''}`;
+      colEl.className = `tab-column ${cIdx === this.currentColIndex ? 'active-col' : ''} ${col.section && cIdx > 0 ? 'section-start' : ''}`;
       colEl.dataset.colIndex = cIdx;
+
+      if (hasSections) {
+        const secSlot = document.createElement('div');
+        secSlot.className = 'tab-section-slot';
+        if (col.section) {
+          secSlot.innerHTML = `<span class="tab-section-pill">${col.section}</span>`;
+        }
+        colEl.appendChild(secSlot);
+      }
+
+      if (hasLabels) {
+        const lblSlot = document.createElement('div');
+        lblSlot.className = 'tab-label-slot';
+        lblSlot.textContent = col.label || '';
+        colEl.appendChild(lblSlot);
+      }
 
       stringIndices.forEach((strIdx) => {
         const slotEl = document.createElement('div');
@@ -215,6 +270,13 @@ export class TabViewer {
         colEl.appendChild(slotEl);
       });
 
+      if (hasLyrics) {
+        const lyrSlot = document.createElement('div');
+        lyrSlot.className = 'tab-lyric-slot';
+        lyrSlot.textContent = col.lyric || '';
+        colEl.appendChild(lyrSlot);
+      }
+
       colEl.addEventListener('click', () => {
         this.currentColIndex = cIdx;
         this.updateColUI();
@@ -225,6 +287,50 @@ export class TabViewer {
     });
 
     sheet.appendChild(columnsWrap);
+    this.updateLyricBanner();
+  }
+
+  updateLyricBanner() {
+    const banner = this.container.querySelector('#tab-lyric-banner');
+    if (!banner) return;
+
+    const hasSectionsOrLyrics = this.tabColumns.some(col => col.section || col.lyric);
+    if (!hasSectionsOrLyrics) {
+      banner.style.display = 'none';
+      return;
+    }
+
+    banner.style.display = 'flex';
+    const idx = Math.min(this.currentColIndex, this.tabColumns.length - 1);
+    const currentSec = (this.colSectionMap && this.colSectionMap[idx]) || 'SONG CUE';
+
+    const secEl = this.container.querySelector('#tab-live-section');
+    const lyrEl = this.container.querySelector('#tab-live-lyric');
+    if (secEl) secEl.textContent = currentSec;
+
+    if (lyrEl) {
+      // Collect all columns belonging to the current contiguous section block
+      let start = idx;
+      while (start > 0 && this.colSectionMap[start - 1] === currentSec && !this.tabColumns[start].section) {
+        start--;
+      }
+      let end = idx;
+      while (end < this.tabColumns.length - 1 && this.colSectionMap[end + 1] === currentSec && !this.tabColumns[end + 1].section) {
+        end++;
+      }
+
+      const wordsHtml = [];
+      for (let i = start; i <= end; i++) {
+        const word = this.tabColumns[i].lyric;
+        if (word) {
+          const isActive = i === idx;
+          wordsHtml.push(`<span class="lyric-word ${isActive ? 'active-word' : ''}">${word}</span>`);
+        }
+      }
+      lyrEl.innerHTML = wordsHtml.length > 0
+        ? wordsHtml.join(' ')
+        : `<span class="lyric-word-muted">Follow the highlighted beat on the tab below</span>`;
+    }
   }
 
   playColumnNotes(col) {
@@ -372,5 +478,6 @@ export class TabViewer {
         colEl.classList.remove('active-col');
       }
     });
+    this.updateLyricBanner();
   }
 }
