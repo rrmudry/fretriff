@@ -8,6 +8,8 @@
  * - ⚡ Classic Rock Riffs & Power Anthems (Brain Stew, TNT, Smoke on the Water)
  */
 
+import { COMPLETE_SONG_UPGRADES } from './complete-songs.js';
+
 export const TAB_CATEGORIES = [
   { id: 'all', name: 'All Tabs & Songs', icon: '🌟' },
   { id: 'exercises', name: '🏋️ Beginner Drills & Exercises', icon: '🏋️' },
@@ -56,13 +58,13 @@ export const TAB_PRESETS = [
       { notes: [{ str: 4, fret: 1 }], dur: 0.5, label: 'A#' },
       { notes: [{ str: 3, fret: 2 }], dur: 1.0, label: 'A' },
       // Finish: G - E - G - A - F - G - E - C - D - B
-      { notes: [{ str: 3, fret: 0 }], dur: 0.66, label: 'G' },
-      { notes: [{ str: 5, fret: 0 }], dur: 0.66, label: 'E' },
-      { notes: [{ str: 5, fret: 3 }], dur: 0.66, label: 'G' },
+      { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: 'G' },
+      { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E' },
+      { notes: [{ str: 5, fret: 3 }], dur: 1.0, label: 'G' },
       { notes: [{ str: 5, fret: 5 }], dur: 1.0, label: 'A' },
       { notes: [{ str: 5, fret: 1 }], dur: 0.5, label: 'F' },
       { notes: [{ str: 5, fret: 3 }], dur: 0.5, label: 'G' },
-      { notes: [{ str: 5, fret: 0 }], dur: 1.0, label: 'E' }
+      { notes: [{ str: 5, fret: 0 }], dur: 1.5, label: 'E' }
     ]
   },
   {
@@ -128,7 +130,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 2, fret: 3 }], dur: 0.5, label: 'F' },
       { notes: [{ str: 3, fret: 0 }], dur: 1.0, label: 'G' },
       { notes: [{ str: 2, fret: 2 }], dur: 0.5, label: 'E' },
-      { notes: [{ str: 2, fret: 0 }], dur: 1.5, label: 'D' }
+      { notes: [{ str: 2, fret: 0 }], dur: 2.5, label: 'D' }
     ]
   },
   {
@@ -158,7 +160,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 4, fret: 2 }], dur: 1.0, label: 'F#' },
       { notes: [{ str: 3, fret: 3 }], dur: 2.0, label: 'D#' },
       { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'F' },
-      { notes: [{ str: 3, fret: 0 }], dur: 3.0, label: 'B' }
+      { notes: [{ str: 3, fret: 0 }], dur: 2.0, label: 'B' }
     ]
   },
   {
@@ -184,7 +186,8 @@ export const TAB_PRESETS = [
       { notes: [{ str: 3, fret: 3 }], dur: 1.0, label: 'Bb' },
       { notes: [{ str: 3, fret: 2 }], dur: 1.0, label: 'A' },
       { notes: [{ str: 3, fret: 0 }], dur: 1.0, label: 'G' },
-      { notes: [{ str: 2, fret: 2 }], dur: 3.0, label: 'E' }
+      { notes: [{ str: 2, fret: 2 }], dur: 4.0, label: 'E' },
+      { notes: [], dur: 1.0, label: '-' }
     ]
   },
   {
@@ -227,7 +230,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 5, fret: 0 }], dur: 1.0, label: 'E', lyric: 'Birth-' },
       { notes: [{ str: 4, fret: 1 }], dur: 1.0, label: 'C', lyric: 'day' },
       { notes: [{ str: 4, fret: 3 }], dur: 1.0, label: 'D', lyric: 'to' },
-      { notes: [{ str: 4, fret: 1 }], dur: 2.5, label: 'C', lyric: 'you!' }
+      { notes: [{ str: 4, fret: 1 }], dur: 2.0, label: 'C', lyric: 'you!' }
     ]
   },
 
@@ -288,7 +291,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 3, fret: 6 }], dur: 0.5, label: '6', lyric: 'your' },
       { notes: [{ str: 3, fret: 5 }], dur: 1.5, label: '5', lyric: 'friends' },
       { notes: [{ str: 2, fret: 6 }], dur: 1.0, label: '6', lyric: '(drop' },
-      { notes: [{ str: 2, fret: 4 }], dur: 2.0, label: '4', lyric: 'down)' }
+      { notes: [{ str: 2, fret: 4 }], dur: 4.0, label: '4', lyric: 'down)' }
     ]
   },
   {
@@ -312,7 +315,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 4, fret: 10 }], dur: 0.5, label: '10', lyric: 'be,' },
       { notes: [{ str: 4, fret: 8 }], dur: 0.5, label: '8', lyric: 'oh' },
       { notes: [{ str: 3, fret: 9 }], dur: 1.0, label: '9', lyric: 'let' },
-      { notes: [{ str: 3, fret: 7 }], dur: 2.0, label: '7', lyric: 'it be' }
+      { notes: [{ str: 3, fret: 7 }], dur: 4.0, label: '7', lyric: 'it be' }
     ]
   },
 
@@ -539,12 +542,12 @@ export const TAB_PRESETS = [
       { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }, { str: 2, fret: 3 }], dur: 0.75, label: 'F5', section: 'INTRO / CHORUS (Part 1)', lyric: 'With the' },
       { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }, { str: 2, fret: 3 }], dur: 0.75, label: 'F5', lyric: 'lights' },
       { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 0.75, label: 'Bb5', lyric: 'out,' },
-      { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 0.75, label: 'Bb5', lyric: 'it\'s less' },
+      { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 1.5, label: 'Bb5', lyric: 'it\'s less' },
       { notes: [], dur: 0.5, label: '-' },
       { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }, { str: 2, fret: 6 }], dur: 0.75, label: 'Ab5', section: 'CHORUS (Part 2)', lyric: 'dan-' },
       { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }, { str: 2, fret: 6 }], dur: 0.75, label: 'Ab5', lyric: 'gerous,' },
       { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }], dur: 0.75, label: 'Db5', lyric: 'here we' },
-      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }], dur: 0.75, label: 'Db5', lyric: 'are now!' }
+      { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }, { str: 3, fret: 6 }], dur: 1.5, label: 'Db5', lyric: 'are now!' }
     ]
   },
   {
@@ -572,7 +575,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 1, label: '3', lyric: 'the' },
       { notes: [{ str: 2, fret: 5 }, { str: 3, fret: 5 }], dur: 1.5, label: '5', lyric: 'sky...' },
       { notes: [{ str: 2, fret: 3 }, { str: 3, fret: 3 }], dur: 0.5, label: '3', lyric: '(walk' },
-      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 0 }], dur: 1.5, label: '0', lyric: 'down)' }
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 0 }], dur: 4.0, label: '0', lyric: 'down)' }
     ]
   },
   {
@@ -678,7 +681,7 @@ export const TAB_PRESETS = [
       // Staccato B5 power chord punch
       { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.75, label: 'B5', lyric: 'HEY!' },
       { notes: [], dur: 0.25, label: '-' },
-      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 0.75, label: 'B5', lyric: 'HEY!' }
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }], dur: 1.75, label: 'B5', lyric: 'HEY!' }
     ]
   },
   {
@@ -724,7 +727,7 @@ export const TAB_PRESETS = [
       // Open B stabs
       { notes: [{ str: 4, fret: 0 }], dur: 0.75, label: '0 (B)', lyric: 'HEY!' },
       { notes: [], dur: 0.25, label: '-' },
-      { notes: [{ str: 4, fret: 0 }], dur: 0.75, label: '0 (B)', lyric: 'HEY!' }
+      { notes: [{ str: 4, fret: 0 }], dur: 1.75, label: '0 (B)', lyric: 'HEY!' }
     ]
   },
   {
@@ -850,7 +853,7 @@ export const TAB_PRESETS = [
       { notes: [], dur: 0.5, label: 'X' },
       { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5', lyric: 'Be-' },
       { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5', lyric: 'liev-' },
-      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 2.0, label: 'E5', lyric: 'er!' }
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 3.0, label: 'E5', lyric: 'er!' }
     ]
   },
   {
@@ -945,7 +948,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 5, fret: 2 }], dur: 0.5, label: 'F#', lyric: 'twice' },
       { notes: [{ str: 5, fret: 0 }], dur: 0.5, label: 'E', lyric: 'a-' },
       { notes: [{ str: 5, fret: 2 }], dur: 1.0, label: 'F#', lyric: 'bout' },
-      { notes: [{ str: 5, fret: 0 }], dur: 2.0, label: 'E', lyric: 'you!' }
+      { notes: [{ str: 5, fret: 0 }], dur: 3.0, label: 'E', lyric: 'you!' }
     ]
   },
   {
@@ -1673,7 +1676,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5', lyric: 'like' },
       { notes: [{ str: 0, fret: 2 }, { str: 1, fret: 4 }], dur: 0.5, label: 'F#5', lyric: 'to' },
       { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 0.5, label: 'F5', lyric: 'hide' },
-      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5', lyric: '(chug)' }
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5', lyric: '(chug)' }
     ]
   },
   {
@@ -1716,7 +1719,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: '3', lyric: 'like' },
       { notes: [{ str: 0, fret: 2 }], dur: 0.5, label: '2', lyric: 'to' },
       { notes: [{ str: 0, fret: 1 }], dur: 0.5, label: '1', lyric: 'hide' },
-      { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: '0', lyric: '(chug)' }
+      { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: '0', lyric: '(chug)' }
     ]
   },
   {
@@ -1770,36 +1773,36 @@ export const TAB_PRESETS = [
     tips: 'Every note sits right on the 3rd (G) string: 12 (G) → 7-7 (D) → 8-8 (Eb) → 10-8 (F-Eb), then drop down to fret 5 (C) on the final line. Add slight finger vibrato on fret 12!',
     tabColumns: [
       // Phrase 1: "Wait, I'm coming undone"
-      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)', section: 'CHORUS — Line 1', lyric: 'Wait,' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: 'G (12)', section: 'CHORUS — Line 1', lyric: 'Wait,' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'I\'m' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'com-' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ing' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'un-' },
       { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)', lyric: 'do-' },
-      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)', lyric: 'ne' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ne' },
       // Phrase 2: "Irate, I'm coming undone"
-      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)', section: 'CHORUS — Line 2', lyric: 'Irate,' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: 'G (12)', section: 'CHORUS — Line 2', lyric: 'Irate,' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'I\'m' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'com-' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ing' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'un-' },
       { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)', lyric: 'do-' },
-      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)', lyric: 'ne' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ne' },
       // Phrase 3: "Too late, I'm coming undone"
-      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)', section: 'CHORUS — Line 3', lyric: 'Too late,' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: 'G (12)', section: 'CHORUS — Line 3', lyric: 'Too late,' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'I\'m' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'com-' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ing' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'un-' },
       { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: 'F (10)', lyric: 'do-' },
-      { notes: [{ str: 3, fret: 8 }], dur: 1.0, label: 'Eb (8)', lyric: 'ne' },
+      { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'ne' },
       // Phrase 4: "What looks so strong, so delicate"
-      { notes: [{ str: 3, fret: 12 }], dur: 1.5, label: 'G (12)', section: 'CHORUS — Line 4', lyric: 'What looks' },
+      { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: 'G (12)', section: 'CHORUS — Line 4', lyric: 'What looks' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'so' },
       { notes: [{ str: 3, fret: 7 }], dur: 0.5, label: 'D (7)', lyric: 'strong,' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'so' },
       { notes: [{ str: 3, fret: 8 }], dur: 0.5, label: 'Eb (8)', lyric: 'del-' },
-      { notes: [{ str: 3, fret: 5 }], dur: 2.0, label: 'C (5)', lyric: 'icate' }
+      { notes: [{ str: 3, fret: 5 }], dur: 1.0, label: 'C (5)', lyric: 'icate' }
     ]
   },
   {
@@ -1951,7 +1954,7 @@ export const TAB_PRESETS = [
       { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: '3 (Bb)', lyric: '3p' },
       { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
       { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
-      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'D-3 (F)', lyric: '(land on D-3)' },
+      { notes: [{ str: 2, fret: 3 }], dur: 4.0, label: 'D-3 (F)', lyric: '(land on D-3)' },
       // Intro Riff (Time 2)
       { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', section: 'MAIN RIFF (Time 2)', lyric: '2' },
       { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
@@ -1961,17 +1964,17 @@ export const TAB_PRESETS = [
       { notes: [{ str: 3, fret: 3 }], dur: 0.5, label: '3 (Bb)', lyric: '3p' },
       { notes: [{ str: 3, fret: 2 }], dur: 0.5, label: '2 (A)', lyric: '2' },
       { notes: [{ str: 3, fret: 0 }], dur: 0.5, label: '0 (G)', lyric: '0' },
-      { notes: [{ str: 2, fret: 3 }], dur: 2.0, label: 'D-3 (F)', lyric: '(into Verse!)' },
+      { notes: [{ str: 2, fret: 3 }], dur: 4.0, label: 'D-3 (F)', lyric: '(into Verse!)' },
       // Outro Solo Hook (Single-String Crawl)
       { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', section: 'OUTRO MELODY (G String)', lyric: '10' },
       { notes: [{ str: 3, fret: 12 }], dur: 1.0, label: '12 (G)', lyric: '12' },
       { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', lyric: '10' },
-      { notes: [{ str: 3, fret: 14 }], dur: 1.5, label: '14 (A)', lyric: '14!' },
-      { notes: [{ str: 3, fret: 10 }], dur: 0.75, label: '10 (F)', lyric: '10' },
-      { notes: [{ str: 3, fret: 12 }], dur: 0.75, label: '12 (G)', lyric: '12' },
+      { notes: [{ str: 3, fret: 14 }], dur: 1.0, label: '14 (A)', lyric: '14!' },
+      { notes: [{ str: 3, fret: 10 }], dur: 0.5, label: '10 (F)', lyric: '10' },
+      { notes: [{ str: 3, fret: 12 }], dur: 0.5, label: '12 (G)', lyric: '12' },
       { notes: [{ str: 3, fret: 10 }], dur: 1.0, label: '10 (F)', lyric: '10' },
       { notes: [{ str: 2, fret: 10 }], dur: 1.0, label: 'D-10', lyric: 'D-10' },
-      { notes: [{ str: 2, fret: 7 }], dur: 1.5, label: 'D-7 (A)', lyric: 'D-7 (fade)' }
+      { notes: [{ str: 2, fret: 7 }], dur: 1.0, label: 'D-7 (A)', lyric: 'D-7 (fade)' }
     ]
   },
 
@@ -2255,3 +2258,12 @@ export const TAB_PRESETS = [
     ]
   }
 ];
+
+// Attach reusable complete-song sections & full arrangements to upgraded presets
+TAB_PRESETS.forEach(preset => {
+  const upgrade = COMPLETE_SONG_UPGRADES[preset.id];
+  if (upgrade) {
+    preset.sections = upgrade.sections;
+    preset.arrangement = upgrade.arrangement;
+  }
+});

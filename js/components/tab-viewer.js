@@ -45,6 +45,24 @@ function matchColumnChordId(col) {
   return CHORD_LABEL_ALIAS[token] || null;
 }
 
+function expandPresetColumns(preset) {
+  if (preset && preset.sections && Array.isArray(preset.arrangement)) {
+    const out = [];
+    preset.arrangement.forEach((secKey) => {
+      const sec = preset.sections[secKey];
+      if (!sec || !Array.isArray(sec.cols) || sec.cols.length === 0) return;
+      sec.cols.forEach((col, idx) => {
+        out.push({
+          ...col,
+          section: idx === 0 ? (col.section || sec.name || secKey) : col.section
+        });
+      });
+    });
+    if (out.length > 0) return out;
+  }
+  return (preset && preset.tabColumns) ? preset.tabColumns : [];
+}
+
 export class TabViewer {
   constructor(containerEl) {
     this.container = containerEl;
@@ -53,10 +71,17 @@ export class TabViewer {
     this.currentPreset = TAB_PRESETS[0];
     this.isPlaying = false;
     this.currentColIndex = 0;
+    this.scheduleColIndex = 0;
     this.speedMultiplier = 1.0;
     this.isLooping = true;
-    this.playTimer = null;
-    this.tabColumns = this.currentPreset.tabColumns;
+    this.loopSectionOnly = false;
+    this.metronomeOn = false;
+    this.schedulerTimer = null;
+    this.uiTimers = [];
+    this.nextNoteTime = 0;
+    this.beatAccumulator = 0;
+    this.sectionRanges = [];
+    this.tabColumns = expandPresetColumns(this.currentPreset);
 
     this.initUI();
     this.setupListeners();
@@ -112,6 +137,13 @@ export class TabViewer {
           <div class="tab-chords-grid" id="tab-chords-grid"></div>
         </div>
 
+        <!-- Section Jump & Loop Bar (auto-shown for multi-section songs) -->
+        <div class="tab-sections-bar" id="tab-sections-bar" style="display: none;">
+          <span class="tab-sections-label">🧭 Jump to:</span>
+          <div class="tab-sections-pills" id="tab-sections-pills"></div>
+          <button id="btn-loop-section" class="btn btn-sm btn-outline" title="Loop only the current section">🎯 Loop Section: OFF</button>
+        </div>
+
         <!-- Live Synced Lyric & Section Cue Banner (auto-shown when tab has lyrics/sections) -->
         <div class="tab-lyric-banner" id="tab-lyric-banner" style="display: none;">
           <span class="tab-live-section-badge" id="tab-live-section">SECTION</span>
@@ -156,6 +188,7 @@ export class TabViewer {
             </div>
 
             <button id="btn-tab-loop" class="btn btn-sm btn-outline active" title="Toggle Loop">🔁 Loop: ON</button>
+            <button id="btn-tab-click" class="btn btn-sm btn-outline" title="Toggle Metronome Click">🥁 Click: OFF</button>
           </div>
         </div>
       </div>
@@ -206,8 +239,14 @@ export class TabViewer {
   loadPreset(preset) {
     this.stop();
     this.currentPreset = preset;
-    this.tabColumns = preset.tabColumns;
+    this.tabColumns = expandPresetColumns(preset);
     this.currentColIndex = 0;
+    this.loopSectionOnly = false;
+    const loopSecBtn = this.container.querySelector('#btn-loop-section');
+    if (loopSecBtn) {
+      loopSecBtn.classList.remove('active');
+      loopSecBtn.textContent = '🎯 Loop Section: OFF';
+    }
 
     this.container.querySelector('#tab-title').textContent = preset.title;
     this.container.querySelector('#tab-artist').textContent = `by ${preset.artist}`;
@@ -241,10 +280,17 @@ export class TabViewer {
     const hasSections = this.tabColumns.some(col => col.section);
     const hasLyrics = this.tabColumns.some(col => col.lyric);
 
-    // Precompute section membership for each column (for live lyric banner)
+    // Precompute section membership and sectionRanges for jump/loop controls
     let activeSection = '';
-    this.colSectionMap = this.tabColumns.map(col => {
-      if (col.section) activeSection = col.section;
+    this.sectionRanges = [];
+    this.colSectionMap = this.tabColumns.map((col, idx) => {
+      if (col.section) {
+        activeSection = col.section;
+        if (this.sectionRanges.length > 0) {
+          this.sectionRanges[this.sectionRanges.length - 1].endIdx = idx - 1;
+        }
+        this.sectionRanges.push({ name: col.section, startIdx: idx, endIdx: this.tabColumns.length - 1 });
+      }
       return activeSection;
     });
 
@@ -289,6 +335,9 @@ export class TabViewer {
       const colEl = document.createElement('div');
       colEl.className = `tab-column ${cIdx === this.currentColIndex ? 'active-col' : ''} ${col.section && cIdx > 0 ? 'section-start' : ''}`;
       colEl.dataset.colIndex = cIdx;
+      const dur = col.dur || 1.0;
+      const colWidth = dur <= 0.3 ? 48 : dur <= 0.6 ? 56 : dur <= 1.1 ? 68 : dur <= 1.6 ? 80 : 94;
+      colEl.style.minWidth = `${colWidth}px`;
 
       if (hasSections) {
         const secSlot = document.createElement('div');
@@ -329,17 +378,77 @@ export class TabViewer {
       }
 
       colEl.addEventListener('click', () => {
+        const wasPlaying = this.isPlaying;
+        if (wasPlaying) this.stop();
         this.currentColIndex = cIdx;
         this.updateColUI();
         this.playColumnNotes(col);
+        if (wasPlaying) this.start();
       });
 
       columnsWrap.appendChild(colEl);
     });
 
     sheet.appendChild(columnsWrap);
+    this.renderSectionBar();
     this.renderTabChords();
     this.updateLyricBanner();
+  }
+
+  renderSectionBar() {
+    const bar = this.container.querySelector('#tab-sections-bar');
+    const pillsWrap = this.container.querySelector('#tab-sections-pills');
+    if (!bar || !pillsWrap) return;
+
+    if (!this.sectionRanges || this.sectionRanges.length < 2) {
+      bar.style.display = 'none';
+      pillsWrap.innerHTML = '';
+      return;
+    }
+
+    bar.style.display = 'flex';
+    pillsWrap.innerHTML = '';
+
+    this.sectionRanges.forEach((sec, sIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-section-jump-pill';
+      btn.dataset.secIndex = sIdx;
+      // Clean short label for jump pill (strip long parentheticals)
+      const shortLabel = sec.name.replace(/\s*\([^)]*\)\s*/g, '').trim() || sec.name;
+      btn.textContent = shortLabel;
+      btn.title = `Jump to ${sec.name}`;
+      btn.addEventListener('click', () => {
+        const wasPlaying = this.isPlaying;
+        if (wasPlaying) this.stop();
+        this.currentColIndex = sec.startIdx;
+        this.updateColUI();
+        if (wasPlaying) {
+          this.start();
+        } else {
+          this.playColumnNotes(this.tabColumns[sec.startIdx]);
+        }
+      });
+      pillsWrap.appendChild(btn);
+    });
+
+    this.updateActiveSectionPill();
+  }
+
+  getActiveSectionRange() {
+    if (!this.sectionRanges || this.sectionRanges.length === 0) return null;
+    const idx = this.currentColIndex;
+    return this.sectionRanges.find(s => idx >= s.startIdx && idx <= s.endIdx) || this.sectionRanges[0];
+  }
+
+  updateActiveSectionPill() {
+    const pillsWrap = this.container.querySelector('#tab-sections-pills');
+    if (!pillsWrap || !this.sectionRanges || this.sectionRanges.length < 2) return;
+    const idx = this.currentColIndex;
+    pillsWrap.querySelectorAll('.tab-section-jump-pill').forEach((btn, sIdx) => {
+      const sec = this.sectionRanges[sIdx];
+      btn.classList.toggle('active', sec && idx >= sec.startIdx && idx <= sec.endIdx);
+    });
   }
 
   renderTabChords() {
@@ -455,12 +564,30 @@ export class TabViewer {
     }
   }
 
-  playColumnNotes(col) {
+  playColumnNotes(col, startTime = null, beatSec = null) {
     if (!col || !col.notes || col.notes.length === 0) return;
     guitarSynth.init();
+    const bpm = this.currentPreset.tempo || 100;
+    const bSec = beatSec || (60 / bpm) / this.speedMultiplier;
+    const durSec = Math.max(0.18, (col.dur || 1.0) * bSec * 1.25);
     col.notes.forEach(n => {
-      guitarSynth.playNote(n.str, n.fret, col.dur * 1.5);
+      guitarSynth.playNote(n.str, n.fret, durSec, startTime);
     });
+  }
+
+  playMetronomeClick(time, isDownbeat = false) {
+    guitarSynth.init();
+    const ctx = guitarSynth.audioCtx;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(isDownbeat ? 1200 : 850, time);
+    gain.gain.setValueAtTime(isDownbeat ? 0.22 : 0.12, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.045);
+    osc.connect(gain);
+    gain.connect(guitarSynth.masterGain);
+    osc.start(time);
+    osc.stop(time + 0.05);
   }
 
   setupListeners() {
@@ -517,6 +644,24 @@ export class TabViewer {
       loopBtn.textContent = this.isLooping ? '🔁 Loop: ON' : '➡️ Loop: OFF';
     });
 
+    const loopSecBtn = this.container.querySelector('#btn-loop-section');
+    if (loopSecBtn) {
+      loopSecBtn.addEventListener('click', () => {
+        this.loopSectionOnly = !this.loopSectionOnly;
+        loopSecBtn.classList.toggle('active', this.loopSectionOnly);
+        loopSecBtn.textContent = this.loopSectionOnly ? '🎯 Loop Section: ON' : '🎯 Loop Section: OFF';
+      });
+    }
+
+    const clickBtn = this.container.querySelector('#btn-tab-click');
+    if (clickBtn) {
+      clickBtn.addEventListener('click', () => {
+        this.metronomeOn = !this.metronomeOn;
+        clickBtn.classList.toggle('active', this.metronomeOn);
+        clickBtn.textContent = this.metronomeOn ? '🥁 Click: ON' : '🥁 Click: OFF';
+      });
+    }
+
     // Custom Tab parser
     const loadCustomBtn = this.container.querySelector('#btn-load-custom-tab');
     loadCustomBtn.addEventListener('click', () => {
@@ -542,22 +687,35 @@ export class TabViewer {
   }
 
   start() {
-    if (this.isPlaying) return;
+    if (this.isPlaying || !this.tabColumns || this.tabColumns.length === 0) return;
+    guitarSynth.init();
     this.isPlaying = true;
 
     const playBtn = this.container.querySelector('#btn-tab-play');
     playBtn.classList.add('btn-danger');
     playBtn.innerHTML = `<span class="btn-icon">⏹</span> <span class="btn-text">Stop</span>`;
 
-    this.tickTab();
+    if (this.currentColIndex >= this.tabColumns.length) {
+      this.currentColIndex = 0;
+    }
+
+    const ctx = guitarSynth.audioCtx;
+    this.scheduleColIndex = this.currentColIndex;
+    this.nextNoteTime = ctx.currentTime + 0.04;
+    this.beatAccumulator = 0;
+
+    this.scheduleLoop();
+    this.schedulerTimer = setInterval(() => this.scheduleLoop(), 25);
   }
 
   stop() {
     this.isPlaying = false;
-    if (this.playTimer) {
-      clearTimeout(this.playTimer);
-      this.playTimer = null;
+    if (this.schedulerTimer) {
+      clearInterval(this.schedulerTimer);
+      this.schedulerTimer = null;
     }
+    this.uiTimers.forEach(id => clearTimeout(id));
+    this.uiTimers = [];
 
     const playBtn = this.container.querySelector('#btn-tab-play');
     if (playBtn) {
@@ -566,28 +724,67 @@ export class TabViewer {
     }
   }
 
-  tickTab() {
+  scheduleLoop() {
     if (!this.isPlaying) return;
-
-    if (this.currentColIndex >= this.tabColumns.length) {
-      if (this.isLooping) {
-        this.currentColIndex = 0;
-      } else {
-        this.stop();
-        return;
-      }
-    }
-
-    const col = this.tabColumns[this.currentColIndex];
-    this.updateColUI();
-    this.playColumnNotes(col);
+    const ctx = guitarSynth.audioCtx;
+    const lookaheadSec = 0.14;
 
     const bpm = this.currentPreset.tempo || 100;
-    const baseBeatDurationMs = (60 / bpm) * 1000;
-    const colDurationMs = (col.dur || 1.0) * baseBeatDurationMs * (1 / this.speedMultiplier);
+    const beatSec = (60 / bpm) / this.speedMultiplier;
+    const beatsPerBar = this.currentPreset.timeSignature === '3/4' ? 3 : 4;
 
-    this.currentColIndex++;
-    this.playTimer = setTimeout(() => this.tickTab(), colDurationMs);
+    while (this.nextNoteTime < ctx.currentTime + lookaheadSec) {
+      const activeRange = this.loopSectionOnly ? this.getActiveSectionRange() : null;
+      const loopStart = activeRange ? activeRange.startIdx : 0;
+      const loopEnd = activeRange ? activeRange.endIdx : this.tabColumns.length - 1;
+
+      if (this.scheduleColIndex > loopEnd || this.scheduleColIndex < loopStart) {
+        if (this.isLooping || this.loopSectionOnly) {
+          this.scheduleColIndex = loopStart;
+          this.beatAccumulator = 0;
+        } else {
+          const stopDelay = Math.max(0, (this.nextNoteTime - ctx.currentTime) * 1000);
+          const tid = setTimeout(() => this.stop(), stopDelay);
+          this.uiTimers.push(tid);
+          clearInterval(this.schedulerTimer);
+          this.schedulerTimer = null;
+          return;
+        }
+      }
+
+      const colIdx = this.scheduleColIndex;
+      const col = this.tabColumns[colIdx];
+      const scheduledTime = this.nextNoteTime;
+      const colBeats = col.dur || 1.0;
+
+      // Schedule guitar notes at exact Web Audio timestamp
+      this.playColumnNotes(col, scheduledTime, beatSec);
+
+      // Schedule optional metronome clicks on integer beat boundaries crossed by this column
+      if (this.metronomeOn) {
+        const startBeat = this.beatAccumulator;
+        const endBeat = startBeat + colBeats;
+        let b = Math.ceil(startBeat - 1e-6);
+        while (b < endBeat - 1e-6) {
+          const clickTime = scheduledTime + (b - startBeat) * beatSec;
+          this.playMetronomeClick(clickTime, (b % beatsPerBar) === 0);
+          b += 1;
+        }
+      }
+
+      // Schedule UI playhead update synced to audio timestamp
+      const uiDelayMs = Math.max(0, (scheduledTime - ctx.currentTime) * 1000);
+      const tid = setTimeout(() => {
+        if (!this.isPlaying) return;
+        this.currentColIndex = colIdx;
+        this.updateColUI();
+      }, uiDelayMs);
+      this.uiTimers.push(tid);
+
+      this.beatAccumulator += colBeats;
+      this.nextNoteTime += colBeats * beatSec;
+      this.scheduleColIndex++;
+    }
   }
 
   updateColUI() {
@@ -600,6 +797,7 @@ export class TabViewer {
         colEl.classList.remove('active-col');
       }
     });
+    this.updateActiveSectionPill();
     this.updateActiveChordHighlight();
     this.updateLyricBanner();
   }

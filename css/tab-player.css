@@ -586,6 +586,66 @@
   justify-content: center;
 }
 
+/* Section Jump & Loop Bar */
+.tab-sections-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 0.6rem 0.95rem;
+  margin-bottom: 0.85rem;
+}
+
+.tab-sections-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tab-sections-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.tab-section-jump-pill {
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--bg-input);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease-out;
+}
+
+.tab-section-jump-pill:hover {
+  border-color: var(--accent-cyan);
+  color: #ffffff;
+}
+
+.tab-section-jump-pill.active {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: #fbbf24;
+  color: #fde68a;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+}
+
+#btn-loop-section.active,
+#btn-tab-click.active {
+  background: rgba(0, 240, 255, 0.16);
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
 /* Live Synced Lyric & Section Cue Banner */
 .tab-lyric-banner {
   display: flex;
