@@ -1,7 +1,7 @@
 /**
- * Complete Full-Song Arrangements (Sections + Arrangement Engine)
- * Each song defines reusable musical sections (all snapped to exact measure math)
- * and a full song arrangement so players can play start-to-finish OR jump/loop any section.
+ * Practice Arrangements (Sections + Arrangement Engine)
+ * Condensed, multi-section practice arrangements snapped to exact measure math
+ * so players can practice each section or jump/loop any part.
  */
 
 // Helper chord note arrays (Standard Tuning: str 0=Low E .. str 5=High E)
@@ -59,7 +59,7 @@ const mwstwChorus = [
 
 export const COMPLETE_SONG_UPGRADES = {
   // =========================================================================
-  // 1. NIRVANA — THE MAN WHO SOLD THE WORLD (Complete Unplugged Arrangement)
+  // 1. NIRVANA — THE MAN WHO SOLD THE WORLD (Practice Arrangement)
   // =========================================================================
   man_who_sold_the_world_complete: {
     sections: {
@@ -128,7 +128,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 2. KORN — BLIND (Complete Song Arrangement)
+  // 2. KORN — BLIND (Practice Arrangement)
   // =========================================================================
   blind_korn_main_riff: {
     sections: {
@@ -225,7 +225,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 3. KORN — COMING UNDONE (Complete Song Arrangement)
+  // 3. KORN — COMING UNDONE (Practice Arrangement)
   // =========================================================================
   coming_undone_korn_riff: {
     sections: {
@@ -296,7 +296,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 4. GREEN DAY — BOULEVARD OF BROKEN DREAMS (Complete Song Arrangement)
+  // 4. GREEN DAY — BOULEVARD OF BROKEN DREAMS (Practice Arrangement)
   // =========================================================================
   boulevard_broken_dreams: {
     sections: {
@@ -360,7 +360,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 5. BOB DYLAN / GNR — KNOCKIN' ON HEAVEN'S DOOR (Complete Song)
+  // 5. BOB DYLAN / GNR — KNOCKIN' ON HEAVEN'S DOOR (Practice Arrangement)
   // =========================================================================
   knockin_on_heavens_door: {
     sections: {
@@ -408,7 +408,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 6. BEN E. KING — STAND BY ME (Complete Song)
+  // 6. BEN E. KING — STAND BY ME (Practice Arrangement)
   // =========================================================================
   stand_by_me_song: {
     sections: {
@@ -456,7 +456,7 @@ export const COMPLETE_SONG_UPGRADES = {
   },
 
   // =========================================================================
-  // 7. NIRVANA — SMELLS LIKE TEEN SPIRIT (Complete Song Arrangement)
+  // 7. NIRVANA — SMELLS LIKE TEEN SPIRIT (Practice Arrangement)
   // =========================================================================
   smells_like_teen_spirit: {
     sections: {

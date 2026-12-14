@@ -15,7 +15,7 @@ export const TAB_CATEGORIES = [
   { id: 'exercises', name: '🏋️ Beginner Drills & Exercises', icon: '🏋️' },
   { id: 'themes', name: '🎮 Themes & Movie Melodies', icon: '🎮' },
   { id: 'solos', name: '🎸 Iconic First Solos', icon: '🎸' },
-  { id: 'full_songs', name: '🎼 Full Song Parts & Arpeggios', icon: '🎼' },
+  { id: 'full_songs', name: '🎼 Practice Arrangements & Arpeggios', icon: '🎼' },
   { id: 'single_string', name: '🟢 1-String (Super Beginner)', icon: '🟢' },
   { id: 'riffs', name: '⚡ Rock & Punk Riffs', icon: '⚡' }
 ];
@@ -239,7 +239,7 @@ export const TAB_PRESETS = [
   // =========================================================================
   {
     id: 'californication_solo',
-    title: 'Californication (Complete Guitar Solo)',
+    title: 'Californication (Guitar Solo — Practice Arrangement)',
     artist: 'Red Hot Chili Peppers / John Frusciante',
     tabCategory: 'solos',
     stringCategory: 'two_string',
@@ -401,7 +401,7 @@ export const TAB_PRESETS = [
   },
   {
     id: 'stand_by_me_song',
-    title: 'Stand By Me (Intro & Verse Progression)',
+    title: 'Stand By Me (Practice Arrangement)',
     artist: 'Ben E. King',
     tabCategory: 'full_songs',
     stringCategory: 'multi_string',
@@ -431,7 +431,7 @@ export const TAB_PRESETS = [
   },
   {
     id: 'knockin_on_heavens_door',
-    title: "Knockin' on Heaven's Door (Full Strum Pattern)",
+    title: "Knockin' on Heaven's Door (Practice Arrangement)",
     artist: 'Bob Dylan / Guns N’ Roses',
     tabCategory: 'full_songs',
     stringCategory: 'multi_string',
@@ -456,7 +456,7 @@ export const TAB_PRESETS = [
   },
   {
     id: 'boulevard_broken_dreams',
-    title: 'Boulevard of Broken Dreams (Verse & Chorus)',
+    title: 'Boulevard of Broken Dreams (Practice Arrangement)',
     artist: 'Green Day',
     tabCategory: 'full_songs',
     stringCategory: 'multi_string',
@@ -528,7 +528,7 @@ export const TAB_PRESETS = [
   },
   {
     id: 'smells_like_teen_spirit',
-    title: 'Smells Like Teen Spirit (4-Power-Chord Grunge)',
+    title: 'Smells Like Teen Spirit (Practice Arrangement)',
     artist: 'Nirvana',
     tabCategory: 'riffs',
     stringCategory: 'multi_string',
@@ -1634,7 +1634,7 @@ export const TAB_PRESETS = [
   // =========================================================================
   {
     id: 'blind_korn_main_riff',
-    title: 'Blind ("Are You Ready?!" Main Heavy Riff)',
+    title: 'Blind (Practice Arrangement — Intro, Riff & Chorus)',
     artist: 'Korn',
     tabCategory: 'riffs',
     stringCategory: 'two_string',
@@ -1724,7 +1724,7 @@ export const TAB_PRESETS = [
   },
   {
     id: 'coming_undone_korn_riff',
-    title: 'Coming Undone (Stomp Verse & Heavy Chorus)',
+    title: 'Coming Undone (Practice Arrangement — Verse & Chorus)',
     artist: 'Korn',
     tabCategory: 'riffs',
     stringCategory: 'two_string',
@@ -1844,19 +1844,19 @@ export const TAB_PRESETS = [
   },
 
   // =========================================================================
-  // 🎸 NIRVANA — MTV UNPLUGGED (COMPLETE EASY SONG)
+  // 🎸 NIRVANA — MTV UNPLUGGED (PRACTICE ARRANGEMENT)
   // =========================================================================
   {
     id: 'man_who_sold_the_world_complete',
-    title: 'The Man Who Sold the World (Complete Easy Song — Intro, Verse, Chorus & Outro)',
+    title: 'The Man Who Sold the World (Practice Arrangement — Intro, Verse, Chorus & Outro)',
     artist: 'Nirvana (MTV Unplugged)',
     tabCategory: 'full_songs',
     stringCategory: 'multi_string',
-    difficulty: 'Beginner (Complete Song — Open Chords + Riff)',
+    difficulty: 'Beginner (Practice Arrangement — Open Chords + Riff)',
     tempo: 115,
     timeSignature: '4/4',
     tuning: 'Standard (Tune 1/2 Step Down Eb for Album Pitch)',
-    description: 'The complete easy beginner arrangement of Nirvana\'s iconic MTV Unplugged cover! Plays the famous intro riff, full Verse 1 ("We passed upon the stairs..."), Chorus ("Oh no, not me..."), interlude riff, and Kurt\'s haunting outro solo using easy open chords (A, Dm, F, C, Bb5).',
+    description: 'An easy beginner practice arrangement of Nirvana\'s iconic MTV Unplugged cover! Covers the intro riff, Verse 1, Chorus, Verse 2, interlude riff, and Kurt\'s outro solo using easy open chords (A, Dm, F, C, Bb5).',
     tips: 'Play the intro riff on the G string (2-2-2-0-2-3-2-0) landing on D-3. For the verse & chorus, use easy open A, Dm, easy F (xx3210), C, and 2-finger Bb5 (x133xx) with steady down-up strumming!',
     tabColumns: [
       // INTRO RIFF (x2)
@@ -2259,7 +2259,7 @@ export const TAB_PRESETS = [
   }
 ];
 
-// Attach reusable complete-song sections & full arrangements to upgraded presets
+// Attach reusable practice-arrangement sections to upgraded presets
 TAB_PRESETS.forEach(preset => {
   const upgrade = COMPLETE_SONG_UPGRADES[preset.id];
   if (upgrade) {
