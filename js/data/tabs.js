@@ -478,6 +478,136 @@ export const TAB_PRESETS = [
   // ⚡ ROCK & PUNK RIFFS
   // =========================================================================
   {
+    id: 'fuzz_box_stomp',
+    title: 'Fuzz Box Stomp (Full Version)',
+    artist: 'FretRiff Original',
+    tabCategory: 'riffs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner-Intermediate (Power Chords)',
+    tempo: 130,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'An original 90s-style fuzz-rock workout: a quiet single-note riff that explodes into loud power chords. Great training for quiet-to-loud alt-rock songs.',
+    tips: 'Pick the quiet part softly, then dig in hard for the loud part. Touch the strings with both hands to make every rest truly silent. Start at 0.5x speed.',
+    sections: {
+      quiet: {
+        name: 'Quiet Riff',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: 'G' },
+          { notes: [{ str: 1, fret: 0 }], dur: 1.0, label: 'A' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 1, fret: 2 }], dur: 1.0, label: 'B' },
+          { notes: [{ str: 1, fret: 0 }], dur: 0.5, label: 'A' },
+          { notes: [{ str: 0, fret: 3 }], dur: 0.5, label: 'G' },
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' }
+        ]
+      },
+      loud: {
+        name: 'LOUD Part',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 0.5, label: 'E5' },
+          { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+          { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+          { notes: [], dur: 0.5, label: '-' },
+          { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 0.5, label: 'G5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 0.5, label: 'C5' },
+          { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }], dur: 1.0, label: 'A5' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      breakdown: {
+        name: 'Breakdown (Palm Mute)',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 0.5, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 1.0, label: 'E5' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      ending: {
+        name: 'Last Hit',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }], dur: 4.0, label: 'E5' }
+        ]
+      }
+    },
+    arrangement: ['quiet', 'quiet', 'loud', 'loud', 'quiet', 'loud', 'loud', 'breakdown', 'loud', 'loud', 'ending']
+  },
+  {
+    id: 'fuzz_box_stomp_easy',
+    title: 'Fuzz Box Stomp (Easy 1-String Version)',
+    artist: 'FretRiff Original',
+    tabCategory: 'riffs',
+    stringCategory: 'single_string',
+    difficulty: 'Super Beginner (1 String)',
+    tempo: 90,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The easy version of our original fuzz-rock workout. Every note is on the thick low E string, one note per beat, with no chords.',
+    tips: 'Only four spots to learn: open, fret 3, fret 5 and fret 8. Use all down-picks. Play the first part softly and the second part loud!',
+    sections: {
+      quiet: {
+        name: 'Quiet Riff',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: 'A' },
+          { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: 'A' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      loud: {
+        name: 'LOUD Part',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 0 }], dur: 1.0, label: 'E' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [{ str: 0, fret: 3 }], dur: 1.0, label: 'G' },
+          { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 0, fret: 8 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: 'A' },
+          { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: 'A' },
+          { notes: [{ str: 0, fret: 5 }], dur: 1.0, label: 'A' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      ending: {
+        name: 'Last Note',
+        cols: [
+          { notes: [{ str: 0, fret: 0 }], dur: 4.0, label: 'E' }
+        ]
+      }
+    },
+    arrangement: ['quiet', 'quiet', 'loud', 'quiet', 'loud', 'ending']
+  },
+  {
     id: 'brain_stew',
     title: 'Brain Stew (5-Power-Chord Slide)',
     artist: 'Green Day',
@@ -2025,6 +2155,206 @@ export const TAB_PRESETS = [
       { notes: [{ str: 5, fret: 3 }], dur: 0.5, label: '3' },
       { notes: [{ str: 5, fret: 4 }], dur: 1.5, label: '4' }
     ]
+  },
+  {
+    id: 'fminor_power_drill',
+    title: 'F Minor Power Chord Drill (Full Version)',
+    artist: 'FretRiff Original Drill',
+    tabCategory: 'exercises',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner (Power Chords)',
+    tempo: 90,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'Learn six power chords from the key of F minor. Climb up, climb down, then jump back and forth from F5.',
+    tips: 'Keep the same two-finger shape the whole time: index on the low note, ring finger two frets higher on the next string. Use the rest to slide to the next chord.',
+    sections: {
+      up: {
+        name: 'Climb Up',
+        cols: [
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      down: {
+        name: 'Climb Down',
+        cols: [
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      jumps: {
+        name: 'Home Base Jumps',
+        cols: [
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 1.0, label: 'Ab5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 1, fret: 1 }, { str: 2, fret: 3 }], dur: 1.0, label: 'Bb5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 1.0, label: 'C5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 1, fret: 4 }, { str: 2, fret: 6 }], dur: 1.0, label: 'Db5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 1.0, label: 'F5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 1, fret: 6 }, { str: 2, fret: 8 }], dur: 1.0, label: 'Eb5' },
+          { notes: [{ str: 0, fret: 1 }, { str: 1, fret: 3 }], dur: 4.0, label: 'F5' }
+        ]
+      }
+    },
+    arrangement: ['up', 'down', 'jumps']
+  },
+  {
+    id: 'fminor_power_drill_easy',
+    title: 'F Minor Power Chord Drill (Easy 1-Finger Version)',
+    artist: 'FretRiff Original Drill',
+    tabCategory: 'exercises',
+    stringCategory: 'two_string',
+    difficulty: 'Super Beginner (1 Finger)',
+    tempo: 70,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E)',
+    description: 'The easy version of the F minor drill. Play only the lowest note of each power chord, one note at a time.',
+    tips: 'Press with one finger, just behind the fret. Use the rest to look ahead and move to the next note. Add the second finger when this feels easy.',
+    sections: {
+      up: {
+        name: 'Climb Up',
+        cols: [
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      down: {
+        name: 'Climb Down',
+        cols: [
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [], dur: 1.0, label: '-' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [], dur: 1.0, label: '-' }
+        ]
+      },
+      jumps: {
+        name: 'Home Base Jumps',
+        cols: [
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 4 }], dur: 1.0, label: 'Ab' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 1, fret: 1 }], dur: 1.0, label: 'Bb' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 1, fret: 4 }], dur: 1.0, label: 'Db' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 0, fret: 1 }], dur: 1.0, label: 'F' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 1, fret: 6 }], dur: 1.0, label: 'Eb' },
+          { notes: [{ str: 0, fret: 1 }], dur: 4.0, label: 'F' }
+        ]
+      }
+    },
+    arrangement: ['up', 'down', 'jumps']
   },
   {
     id: 'spider_skip_tab',
