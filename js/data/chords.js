@@ -476,6 +476,19 @@ export const CHORDS = [
     tip: 'Full C#m sound with the low C# root and zero barre! Index on A-4, Middle on B-5, Ring on D-6, Pinky on G-6.'
   },
   {
+    id: 'Bm_min',
+    name: 'B Minor (4-String No-Barre)',
+    shortName: 'Bm',
+    category: ['color'],
+    difficulty: 'Beginner-Intermediate',
+    frets: [-1, 2, 4, 4, 3, -1],
+    fingers: [-1, 1, 3, 4, 2, -1],
+    rootString: 1,
+    notesSpelled: ['X', 'B', 'F#', 'B', 'D', 'X'],
+    baseFret: 1,
+    tip: 'Full Bm sound with the low B root and zero barre! Index on A-2, Middle on B-3, Ring on D-4, Pinky on G-4.'
+  },
+  {
     id: 'Fsm_min',
     name: 'F# Minor (Easy Mini)',
     shortName: 'F#m',

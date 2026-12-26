@@ -18,6 +18,7 @@ const C = {
   E7:  [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 1 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }],
   B7:  [{ str: 1, fret: 2 }, { str: 2, fret: 1 }, { str: 3, fret: 2 }, { str: 4, fret: 0 }, { str: 5, fret: 2 }],
   Fsm: [{ str: 2, fret: 4 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 2 }],
+  Bm:  [{ str: 1, fret: 2 }, { str: 2, fret: 4 }, { str: 3, fret: 4 }, { str: 4, fret: 3 }],
   // Power chords
   E5:  [{ str: 0, fret: 0 }, { str: 1, fret: 2 }],
   F5:  [{ str: 0, fret: 1 }, { str: 1, fret: 3 }],
@@ -526,5 +527,300 @@ export const COMPLETE_SONG_UPGRADES = {
       }
     },
     arrangement: ['intro', 'verse1', 'preChorus', 'chorus', 'solo', 'chorus']
+  },
+
+  // =========================================================================
+  // 8. GOO GOO DOLLS — IRIS (Practice Arrangement, 3/4 Waltz in Standard Tuning)
+  // To add your own lyrics, fill in the lyric: '' strings inside each section below.
+  // Each column below is 1 full bar of 3/4 time (dur: 3.0 = 3 beats).
+  // =========================================================================
+  iris_complete: {
+    sections: {
+      intro: {
+        name: 'Intro (3/4 Waltz)',
+        cols: [
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '(3/4' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: 'waltz' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: 'acoustic' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: 'intro)' },
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '(1-2-3' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: 'strum' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: 'let' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: 'ring)' }
+        ]
+      },
+      verse1a: {
+        name: 'Verse 1 (Part A)',
+        cols: [
+          // Verse 1, Line 1 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 2 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 3 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 4 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' }
+        ]
+      },
+      verse1b: {
+        name: 'Verse 1 (Part B)',
+        cols: [
+          // Verse 1, Line 5 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 6 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 7 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 1, Line 8 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' }
+        ]
+      },
+      chorus: {
+        name: 'Chorus',
+        cols: [
+          // Chorus, Line 1 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Chorus, Line 2 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Chorus, Line 3 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Chorus, Line 4 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' }
+        ]
+      },
+      verse2: {
+        name: 'Verse 2',
+        cols: [
+          // Verse 2, Line 1 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 2, Line 2 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 2, Line 3 (D - Em - G - G)
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '' },
+          { notes: C.Em, dur: 3.0, label: 'Em', lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Verse 2, Line 4 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' }
+        ]
+      },
+      bridge: {
+        name: 'Bridge / Instrumental',
+        cols: [
+          { notes: C.Bm,  dur: 3.0, label: 'Bm',  lyric: '(soaring' },
+          { notes: C.Bm,  dur: 3.0, label: 'Bm',  lyric: 'bridge' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: 'build' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: 'up)' },
+          { notes: C.G,   dur: 3.0, label: 'G',   lyric: '(big' },
+          { notes: C.G,   dur: 3.0, label: 'G',   lyric: 'wide' },
+          { notes: C.Fsm, dur: 3.0, label: 'F#m', lyric: 'open' },
+          { notes: C.Fsm, dur: 3.0, label: 'F#m', lyric: 'chords)' },
+          { notes: C.Bm,  dur: 3.0, label: 'Bm',  lyric: '(drive' },
+          { notes: C.Bm,  dur: 3.0, label: 'Bm',  lyric: 'the' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: '3/4' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: 'rhythm)' },
+          { notes: C.G,   dur: 3.0, label: 'G',   lyric: '(swell' },
+          { notes: C.G,   dur: 3.0, label: 'G',   lyric: 'into' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: 'final' },
+          { notes: C.A,   dur: 3.0, label: 'A',   lyric: 'chorus!)' }
+        ]
+      },
+      outro: {
+        name: 'Outro Tag',
+        cols: [
+          // Outro repeat 1 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Outro repeat 2 (Bm - A - G - G)
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          // Outro repeat 3 + final resolve
+          { notes: C.Bm, dur: 3.0, label: 'Bm', lyric: '' },
+          { notes: C.A,  dur: 3.0, label: 'A',  lyric: '' },
+          { notes: C.G,  dur: 3.0, label: 'G',  lyric: '' },
+          { notes: C.D,  dur: 3.0, label: 'D',  lyric: '(ring out)' }
+        ]
+      }
+    },
+    arrangement: ['intro', 'verse1a', 'verse1b', 'chorus', 'verse2', 'chorus', 'bridge', 'chorus', 'chorus', 'outro']
+  },
+
+  // =========================================================================
+  // 9. MARILYN MANSON — SWEET DREAMS (ARE MADE OF THIS) (Practice Arrangement)
+  // Eurythmics cover. Standard tuning power chords in C minor: C5 -> Ab5 -> G5.
+  // Each 'Pass' = 2 bars of 4/4. Fill in lyric: '' slots yourself if desired.
+  // =========================================================================
+  sweet_dreams_manson: {
+    sections: {
+      intro: {
+        name: 'Intro (Grinding Riff)',
+        cols: [
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C',  lyric: '(low' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C',  lyric: 'grinding' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C',  lyric: 'root' },
+          { notes: [{ str: 1, fret: 3 }], dur: 1.0, label: 'C',  lyric: 'notes)' },
+          { notes: [{ str: 0, fret: 4 }], dur: 2.0, label: 'Ab', lyric: '(Ab' },
+          { notes: [{ str: 0, fret: 3 }], dur: 2.0, label: 'G',  lyric: 'G)' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '(heavy' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: 'power' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: 'chords' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: 'enter)' }
+        ]
+      },
+      verse1: {
+        name: 'Verse 1',
+        cols: [
+          // Pass 1: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 2: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 3: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 4: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' }
+        ]
+      },
+      verse2: {
+        name: 'Verse 2',
+        cols: [
+          // Pass 1: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 2: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 3: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 4: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' }
+        ]
+      },
+      bridge: {
+        name: 'Bridge (Ab5 / G5 Build)',
+        cols: [
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '(build' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: 'tension' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: 'hold' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: 'G5)' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '(dig' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: 'in' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: 'let it' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: 'ring!)' }
+        ]
+      },
+      verse3: {
+        name: 'Verse 3 (Loud)',
+        cols: [
+          // Pass 1: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 2: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 3: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 4: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' }
+        ]
+      },
+      outro: {
+        name: 'Outro',
+        cols: [
+          // Pass 1: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          // Pass 2: C5 (1 bar) -> Ab5 / G5 (half bar each)
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.C5,  dur: 2.0, label: 'C5',  lyric: '' },
+          { notes: C.Ab5, dur: 2.0, label: 'Ab5', lyric: '' },
+          { notes: C.G5,  dur: 2.0, label: 'G5',  lyric: '' },
+          { notes: C.C5,  dur: 4.0, label: 'C5',  lyric: '(final hit)' }
+        ]
+      }
+    },
+    arrangement: ['intro', 'verse1', 'verse2', 'bridge', 'verse3', 'outro']
   }
 };

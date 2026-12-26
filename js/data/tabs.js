@@ -430,6 +430,52 @@ export const TAB_PRESETS = [
     ]
   },
   {
+    id: 'iris_complete',
+    title: 'Iris (Practice Arrangement)',
+    artist: 'Goo Goo Dolls',
+    tabCategory: 'full_songs',
+    stringCategory: 'multi_string',
+    difficulty: 'Beginner-Intermediate (3/4 Waltz)',
+    tempo: 150,
+    timeSignature: '3/4',
+    tuning: 'Standard (E A D G B E) — Original studio recording uses B-D-D-D-D-D',
+    description: 'Soaring 1998 3/4 waltz rock ballad arranged for standard tuning! Cycles between D -> Em -> G and Bm -> A -> G across all full-song sections.',
+    tips: 'Count "ONE-two-three, ONE-two-three" with a strong downstroke on beat 1. Use the 4-string no-barre Bm (A-2, D-4, G-4, B-3) for smooth transitions into A and G.',
+    tabColumns: [
+      { notes: [{ str: 2, fret: 0 }, { str: 3, fret: 2 }, { str: 4, fret: 3 }, { str: 5, fret: 2 }], dur: 3.0, label: 'D', section: 'VERSE — D → Em → G' },
+      { notes: [{ str: 0, fret: 0 }, { str: 1, fret: 2 }, { str: 2, fret: 2 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 0 }], dur: 3.0, label: 'Em' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 3.0, label: 'G' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 3.0, label: 'G' },
+      { notes: [{ str: 1, fret: 2 }, { str: 2, fret: 4 }, { str: 3, fret: 4 }, { str: 4, fret: 3 }], dur: 3.0, label: 'Bm', section: 'CHORUS — Bm → A → G' },
+      { notes: [{ str: 1, fret: 0 }, { str: 2, fret: 2 }, { str: 3, fret: 2 }, { str: 4, fret: 2 }, { str: 5, fret: 0 }], dur: 3.0, label: 'A' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 3.0, label: 'G' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 2 }, { str: 2, fret: 0 }, { str: 3, fret: 0 }, { str: 4, fret: 0 }, { str: 5, fret: 3 }], dur: 3.0, label: 'G' }
+    ]
+  },
+  {
+    id: 'sweet_dreams_manson',
+    title: 'Sweet Dreams (Are Made of This) (Practice Arrangement)',
+    artist: 'Marilyn Manson (Eurythmics cover)',
+    tabCategory: 'full_songs',
+    stringCategory: 'two_string',
+    difficulty: 'Beginner (3 Power Chords)',
+    tempo: 100,
+    timeSignature: '4/4',
+    tuning: 'Standard (E A D G B E) — original recording is drop-tuned lower',
+    description: 'Dark, slow-grinding 1995 industrial cover built on one hypnotic loop: C5 for a full bar, then Ab5 and G5 for half a bar each.',
+    tips: 'Same 2-finger power chord shape the whole song: C5 on the A string (fret 3), then Ab5 and G5 on the low E string (frets 4 and 3). Palm-mute lightly and let the G5 ring into the next C5.',
+    tabColumns: [
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 2.0, label: 'C5', section: 'MAIN LOOP — C5 → Ab5 → G5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 2.0, label: 'C5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 2.0, label: 'Ab5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 2.0, label: 'G5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 2.0, label: 'C5' },
+      { notes: [{ str: 1, fret: 3 }, { str: 2, fret: 5 }], dur: 2.0, label: 'C5' },
+      { notes: [{ str: 0, fret: 4 }, { str: 1, fret: 6 }], dur: 2.0, label: 'Ab5' },
+      { notes: [{ str: 0, fret: 3 }, { str: 1, fret: 5 }], dur: 2.0, label: 'G5' }
+    ]
+  },
+  {
     id: 'knockin_on_heavens_door',
     title: "Knockin' on Heaven's Door (Practice Arrangement)",
     artist: 'Bob Dylan / Guns N’ Roses',

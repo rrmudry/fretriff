@@ -366,5 +366,35 @@ export const PROGRESSIONS = [
     category: 'Acoustic & Folk-Rock',
     songs: ["Sweet Home Alabama - Lynyrd Skynyrd", "Free Fallin' - Tom Petty", "Wonderwall - Oasis", "Knockin' On Heaven's Door - Bob Dylan / Guns N' Roses"],
     theoryExplanation: 'By anchoring fingers on the top strings, Cadd9 and G transition effortlessly from D major, creating a shimmering, wide-open guitar sound.'
+  },
+  {
+    id: 'iris_waltz_ballad',
+    title: '90s Rock Waltz Ballad (Iris Feel)',
+    subtitle: 'Emotional vi - V - IV descending chorus in D Major',
+    key: 'D / B minor',
+    numerals: 'vi - V - IV - IV',
+    chords: ['Bm_min', 'A_maj', 'G_maj', 'G_maj'],
+    tempo: 150,
+    beatsPerChord: 3,
+    drumPattern: 'rock_standard',
+    strumPattern: ['D', 'D', 'U'],
+    category: 'Acoustic & Folk-Rock',
+    songs: ["Iris - Goo Goo Dolls"],
+    theoryExplanation: 'Walking down from Bm -> A -> G in 3/4 waltz time creates an unmistakable yearning lift, especially when paired with the D -> Em -> G verse.'
+  },
+  {
+    id: 'sweet_dreams_dark_loop',
+    title: 'Dark Industrial Minor Loop (Sweet Dreams Feel)',
+    subtitle: 'The hypnotic i - i - bVI - V in C minor',
+    key: 'C minor',
+    numerals: 'i - i - bVI - V',
+    chords: ['C5_power', 'C5_power', 'Ab5_power', 'G5_power'],
+    tempo: 100,
+    beatsPerChord: 2,
+    drumPattern: 'half_time',
+    strumPattern: ['D', 'D', 'D', 'D'],
+    category: 'Classic Rock',
+    songs: ["Sweet Dreams (Are Made of This) - Eurythmics / Marilyn Manson"],
+    theoryExplanation: 'Sitting on the minor i chord, then stepping down Ab -> G, creates a dark pull: the major V (G) contains B natural, which tugs hard back home to C minor.'
   }
 ];
