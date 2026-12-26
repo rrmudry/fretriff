@@ -955,3 +955,57 @@
   font-family: monospace;
   font-size: 0.85rem;
 }
+
+/* My Songs editor */
+.custom-tab-help {
+  margin: 0;
+  padding-left: 1.25rem;
+  font-size: 0.9rem;
+}
+
+.custom-tab-fields,
+.custom-tab-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.custom-tab-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.custom-tab-fields label:first-child {
+  flex: 1 1 14rem;
+}
+
+.custom-tab-fields input {
+  background: var(--bg-input);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+
+.custom-tab-status {
+  min-height: 1.4em;
+  margin: 0;
+  font-weight: 600;
+}
+
+.custom-tab-status.is-error {
+  color: #ff8a8a;
+}
+
+.custom-tab-note {
+  margin: 0;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.custom-tab-actions [hidden] {
+  display: none;
+}

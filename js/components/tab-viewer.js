@@ -7,6 +7,7 @@ import { TAB_PRESETS, TAB_CATEGORIES } from '../data/tabs.js';
 import { CHORDS } from '../data/chords.js';
 import { renderChordSvg } from './chord-diagram.js';
 import { guitarSynth } from '../audio/synth.js';
+import { parseTabText, loadMySongs, storeMySongs, clampTempo, MIN_TEMPO, MAX_TEMPO } from '../utils/my-songs.js';
 
 // Map normalized chord label tokens to CHORDS ids
 const CHORD_LABEL_ALIAS = {
@@ -15,7 +16,7 @@ const CHORD_LABEL_ALIAS = {
   'F': 'F_easy', 'FMAJ7': 'F_easy', 'FMAJ7/F': 'F_easy',
   'E7': 'E7_dom', 'A7': 'A7_dom', 'D7': 'D7_dom', 'B7': 'B7_dom',
   'G#7': 'Gs7_dom', 'AB7': 'Gs7_dom',
-  'C#M': 'Csm_voiced', 'F#M': 'Fsm_min', 'B': 'B_easy',
+  'C#M': 'Csm_voiced', 'F#M': 'Fsm_min', 'BM': 'Bm_min', 'B': 'B_easy',
   'CADD9': 'Cadd9_col', 'DSUS4': 'Dsus4_col', 'ASUS2': 'Asus2_col',
   'E5': 'E5_power', 'A5': 'A5_power', 'D5': 'D5_power',
   'G5': 'G5_power', 'C5': 'C5_power', 'F5': 'F5_power',
@@ -27,6 +28,37 @@ const CHORD_LABEL_ALIAS = {
 };
 
 const CHORD_BY_ID = new Map(CHORDS.map(c => [c.id, c]));
+
+function resolveChordName(name) {
+  return CHORD_BY_ID.get(CHORD_LABEL_ALIAS[name.trim().toUpperCase()]) || null;
+}
+
+const MY_SONGS_CATEGORY = { id: 'my_songs', name: '💾 My Songs' };
+
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
+}
+
+// Turn a saved { id, title, tempo, text } song into a playable preset (null if unreadable)
+function songToPreset(song) {
+  try {
+    return {
+      id: song.id,
+      title: song.title,
+      artist: 'My Songs',
+      tabCategory: MY_SONGS_CATEGORY.id,
+      difficulty: 'Custom',
+      tempo: clampTempo(song.tempo),
+      timeSignature: '4/4',
+      description: 'Your own tab, saved only in this browser on this device.',
+      tips: 'Start at 0.5x speed. To change this song, edit it in the My Songs box below and save it again.',
+      tabColumns: parseTabText(song.text, resolveChordName),
+      sourceText: song.text
+    };
+  } catch (err) {
+    return null;
+  }
+}
 
 function matchColumnChordId(col) {
   if (!col || !col.label) return null;
@@ -67,7 +99,8 @@ export class TabViewer {
   constructor(containerEl) {
     this.container = containerEl;
     this.currentCategory = 'all';
-    this.filteredPresets = TAB_PRESETS;
+    this.mySongs = loadMySongs();
+    this.filteredPresets = this.getAllPresets();
     this.currentPreset = TAB_PRESETS[0];
     this.isPlaying = false;
     this.currentColIndex = 0;
@@ -94,7 +127,7 @@ export class TabViewer {
         <div class="tab-category-bar">
           <span class="category-bar-label">Riff Level:</span>
           <div class="category-chips-wrap" id="tab-category-chips">
-            ${TAB_CATEGORIES.map(cat => `
+            ${[...TAB_CATEGORIES, MY_SONGS_CATEGORY].map(cat => `
               <button class="filter-chip ${cat.id === this.currentCategory ? 'active' : ''}" data-tab-cat="${cat.id}">
                 ${cat.name}
               </button>
@@ -107,11 +140,7 @@ export class TabViewer {
           <div class="tab-selector-group">
             <label for="tab-preset-select" class="form-label">Select Riff / Song:</label>
             <select id="tab-preset-select" class="form-select">
-              ${this.filteredPresets.map(t => `
-                <option value="${t.id}" ${t.id === this.currentPreset.id ? 'selected' : ''}>
-                  ${t.title} - ${t.artist}
-                </option>
-              `).join('')}
+              ${this.renderPresetOptions()}
             </select>
           </div>
         </div>
@@ -160,11 +189,31 @@ export class TabViewer {
         <!-- Quick Tab Creator Section -->
         <div class="tab-creator-accordion">
           <details class="details-card">
-            <summary class="details-summary">✍️ Create / Paste Custom Tab Text</summary>
+            <summary class="details-summary">✍️ Create / Paste Custom Tab &amp; Save to My Songs</summary>
             <div class="custom-tab-input-wrap">
-              <p>Enter a simple sequence of notes (format <code>string:fret:duration</code> e.g. <code>0:0:1, 0:3:1, 0:5:2</code> where string 0 = Low E, 5 = High E):</p>
-              <textarea id="custom-tab-text" class="form-control" rows="3" placeholder="e.g. 0:0:1, 0:3:1, 0:5:1.5, 0:0:1, 0:3:1, 0:6:0.5, 0:5:1.5"></textarea>
-              <button id="btn-load-custom-tab" class="btn btn-sm btn-accent mt-2">Load Custom Tab</button>
+              <p>Separate steps with commas or new lines. Beats always go last:</p>
+              <ul class="custom-tab-help">
+                <li><code>0:3:1</code> one note: string 0, fret 3, 1 beat (string 0 = Low E, 5 = High E)</li>
+                <li><code>0:3+1:5:2</code> two notes together for 2 beats</li>
+                <li><code>Am:4</code> a chord by name for 4 beats</li>
+                <li><code>r:1</code> a 1-beat rest</li>
+              </ul>
+              <div class="custom-tab-fields">
+                <label>Song name
+                  <input type="text" id="custom-tab-name" class="form-control" maxlength="80" placeholder="My practice song">
+                </label>
+                <label>Tempo (BPM)
+                  <input type="number" id="custom-tab-tempo" class="form-control" min="${MIN_TEMPO}" max="${MAX_TEMPO}" value="100">
+                </label>
+              </div>
+              <textarea id="custom-tab-text" class="form-control" rows="4" aria-label="Tab text" placeholder="e.g. Em:4, 0:0:1, 0:3:1, r:1, 1:2+2:4:1"></textarea>
+              <div class="custom-tab-actions">
+                <button type="button" id="btn-load-custom-tab" class="btn btn-sm btn-accent">Load Custom Tab</button>
+                <button type="button" id="btn-save-my-song" class="btn btn-sm btn-primary">💾 Save to My Songs</button>
+                <button type="button" id="btn-delete-my-song" class="btn btn-sm btn-outline" hidden>🗑️ Delete This Song</button>
+              </div>
+              <p class="custom-tab-status" id="custom-tab-status" role="status"></p>
+              <p class="custom-tab-note">Songs are saved only in this browser on this device. Clearing browser data erases them, and on a shared computer other people can see them.</p>
             </div>
           </details>
         </div>
@@ -197,29 +246,138 @@ export class TabViewer {
     this.renderTabSheet();
   }
 
-  updateCategory(catId) {
+  getAllPresets() {
+    return [...this.mySongs.map(songToPreset).filter(Boolean), ...TAB_PRESETS];
+  }
+
+  renderPresetOptions() {
+    if (this.filteredPresets.length === 0) {
+      return '<option value="">No saved songs yet. Add one in the box below!</option>';
+    }
+    return this.filteredPresets.map(t => `
+      <option value="${escapeHtml(t.id)}" ${t.id === this.currentPreset.id ? 'selected' : ''}>
+        ${escapeHtml(t.title)} - ${escapeHtml(t.artist)}
+      </option>
+    `).join('');
+  }
+
+  setCustomStatus(message, isError = false) {
+    const el = this.container.querySelector('#custom-tab-status');
+    el.textContent = message;
+    el.classList.toggle('is-error', isError);
+  }
+
+  // Read the editor. Shows the problem and returns null if the tab text is invalid.
+  readCustomSong() {
+    const text = this.container.querySelector('#custom-tab-text').value.trim();
+    const title = this.container.querySelector('#custom-tab-name').value.trim();
+    const tempoInput = this.container.querySelector('#custom-tab-tempo');
+    const tempo = clampTempo(tempoInput.value);
+    tempoInput.value = tempo;
+    try {
+      return { title, tempo, text, tabColumns: parseTabText(text, resolveChordName) };
+    } catch (err) {
+      this.setCustomStatus(err.message, true);
+      return null;
+    }
+  }
+
+  loadCustomSong() {
+    const song = this.readCustomSong();
+    if (!song) return;
+    this.loadPreset({
+      id: 'custom_unsaved',
+      title: song.title || 'Custom Tab',
+      artist: 'You',
+      difficulty: 'Custom',
+      tempo: song.tempo,
+      timeSignature: '4/4',
+      description: 'Your own tab. It is not saved yet.',
+      tips: 'Start at 0.5x speed. Press Save to My Songs below to keep it.',
+      tabColumns: song.tabColumns
+    });
+    this.container.querySelector('#tab-preset-select').value = '';
+    this.setCustomStatus('Loaded. Press Play Tab to hear it.');
+  }
+
+  saveCustomSong() {
+    const song = this.readCustomSong();
+    if (!song) return;
+    if (!song.title) {
+      this.setCustomStatus('Give your song a name first.', true);
+      this.container.querySelector('#custom-tab-name').focus();
+      return;
+    }
+    // Work from what is stored now, in case another tab saved something
+    const songs = loadMySongs();
+    const match = songs.findIndex(s => s.title.toLowerCase() === song.title.toLowerCase());
+    if (match >= 0 && !confirm(`Replace your saved song "${songs[match].title}"?`)) return;
+
+    const saved = {
+      id: match >= 0 ? songs[match].id : `my_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`,
+      title: song.title,
+      tempo: song.tempo,
+      text: song.text
+    };
+    if (match >= 0) songs[match] = saved;
+    else songs.push(saved);
+
+    if (!storeMySongs(songs)) {
+      this.setCustomStatus('This browser would not save the song. Copy your tab text somewhere safe.', true);
+      return;
+    }
+    this.mySongs = songs;
+    this.showMySongs(saved.id);
+    this.setCustomStatus(`Saved "${saved.title}" to My Songs.`);
+  }
+
+  deleteCurrentSong() {
+    const { id, title } = this.currentPreset;
+    if (!confirm(`Delete "${title}" from My Songs? This cannot be undone.`)) return;
+    const songs = loadMySongs().filter(s => s.id !== id);
+    if (!storeMySongs(songs)) {
+      this.setCustomStatus('This browser would not delete the song.', true);
+      return;
+    }
+    this.mySongs = songs;
+    this.showMySongs();
+    // The text stays in the editor, so an accidental delete can be saved again
+    this.setCustomStatus(`Deleted "${title}".`);
+  }
+
+  showMySongs(songId = null) {
+    this.container.querySelectorAll('#tab-category-chips .filter-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.tabCat === MY_SONGS_CATEGORY.id);
+    });
+    this.updateCategory(MY_SONGS_CATEGORY.id, songId);
+  }
+
+  updateCategory(catId, presetId = null) {
     this.currentCategory = catId;
     if (catId === 'all') {
-      this.filteredPresets = TAB_PRESETS;
+      this.filteredPresets = this.getAllPresets();
     } else {
-      this.filteredPresets = TAB_PRESETS.filter(t => t.tabCategory === catId || t.stringCategory === catId);
+      this.filteredPresets = this.getAllPresets().filter(t => t.tabCategory === catId || t.stringCategory === catId);
     }
 
     // Update preset dropdown options
     const select = this.container.querySelector('#tab-preset-select');
-    select.innerHTML = this.filteredPresets.map(t => `
-      <option value="${t.id}">
-        ${t.title} - ${t.artist}
-      </option>
-    `).join('');
+    select.innerHTML = this.renderPresetOptions();
 
     if (this.filteredPresets.length > 0) {
-      this.loadPreset(this.filteredPresets[0]);
+      const preset = this.filteredPresets.find(t => t.id === presetId)
+        || (catId === 'all' ? TAB_PRESETS[0] : this.filteredPresets[0]);
+      select.value = preset.id;
+      this.loadPreset(preset);
+    } else if (this.currentPreset.tabCategory === MY_SONGS_CATEGORY.id) {
+      // The last saved song was just deleted
+      this.loadPreset(TAB_PRESETS[0]);
+      select.value = '';
     }
   }
 
   loadPresetById(id) {
-    const preset = TAB_PRESETS.find(t => t.id === id);
+    const preset = this.getAllPresets().find(t => t.id === id);
     if (!preset) return;
 
     const cat = preset.tabCategory || 'all';
@@ -263,6 +421,16 @@ export class TabViewer {
     } else if (targetEl) {
       targetEl.style.display = 'none';
     }
+
+    // Saved songs load into the editor so they can be changed
+    const isMySong = preset.tabCategory === MY_SONGS_CATEGORY.id;
+    this.container.querySelector('#btn-delete-my-song').hidden = !isMySong;
+    if (isMySong) {
+      this.container.querySelector('#custom-tab-name').value = preset.title;
+      this.container.querySelector('#custom-tab-tempo').value = preset.tempo;
+      this.container.querySelector('#custom-tab-text').value = preset.sourceText;
+    }
+    this.setCustomStatus('');
 
     this.renderTabSheet();
   }
@@ -605,7 +773,7 @@ export class TabViewer {
     // Preset dropdown change
     const presetSelect = this.container.querySelector('#tab-preset-select');
     presetSelect.addEventListener('change', (e) => {
-      const selected = TAB_PRESETS.find(p => p.id === e.target.value);
+      const selected = this.getAllPresets().find(p => p.id === e.target.value);
       if (selected) {
         this.loadPreset(selected);
       }
@@ -662,28 +830,10 @@ export class TabViewer {
       });
     }
 
-    // Custom Tab parser
-    const loadCustomBtn = this.container.querySelector('#btn-load-custom-tab');
-    loadCustomBtn.addEventListener('click', () => {
-      const text = this.container.querySelector('#custom-tab-text').value.trim();
-      if (!text) return;
-      try {
-        const parsed = text.split(',').map(part => {
-          const [str, fret, dur] = part.trim().split(':').map(Number);
-          return {
-            notes: [{ str: isNaN(str) ? 0 : str, fret: isNaN(fret) ? 0 : fret }],
-            dur: isNaN(dur) ? 1.0 : dur
-          };
-        });
-        if (parsed.length > 0) {
-          this.tabColumns = parsed;
-          this.currentColIndex = 0;
-          this.renderTabSheet();
-        }
-      } catch (err) {
-        alert('Invalid tab format. Use format str:fret:dur (e.g. 0:0:1, 0:3:1)');
-      }
-    });
+    // Custom tabs & My Songs
+    this.container.querySelector('#btn-load-custom-tab').addEventListener('click', () => this.loadCustomSong());
+    this.container.querySelector('#btn-save-my-song').addEventListener('click', () => this.saveCustomSong());
+    this.container.querySelector('#btn-delete-my-song').addEventListener('click', () => this.deleteCurrentSong());
   }
 
   start() {
