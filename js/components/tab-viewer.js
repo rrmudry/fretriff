@@ -7,7 +7,10 @@ import { TAB_PRESETS, TAB_CATEGORIES } from '../data/tabs.js';
 import { CHORDS } from '../data/chords.js';
 import { renderChordSvg } from './chord-diagram.js';
 import { guitarSynth } from '../audio/synth.js';
-import { parseTabText, loadMySongs, storeMySongs, clampTempo, MIN_TEMPO, MAX_TEMPO } from '../utils/my-songs.js';
+import {
+  parseTabText, convertChordSheet, splitSongHeader, formatSong,
+  loadMySongs, storeMySongs, clampTempo, MIN_TEMPO, MAX_TEMPO
+} from '../utils/my-songs.js';
 
 // Map normalized chord label tokens to CHORDS ids
 const CHORD_LABEL_ALIAS = {
@@ -191,12 +194,14 @@ export class TabViewer {
           <details class="details-card">
             <summary class="details-summary">✍️ Create / Paste Custom Tab &amp; Save to My Songs</summary>
             <div class="custom-tab-input-wrap">
-              <p>Separate steps with commas or new lines. Beats always go last:</p>
+              <p><strong>Paste a chord sheet</strong> (chord names on the line above the words) and press Load. FretRiff turns it into steps for you. Or write your own steps, separated by commas or new lines:</p>
               <ul class="custom-tab-help">
                 <li><code>0:3:1</code> one note: string 0, fret 3, 1 beat (string 0 = Low E, 5 = High E)</li>
                 <li><code>0:3+1:5:2</code> two notes together for 2 beats</li>
                 <li><code>Am:4</code> a chord by name for 4 beats</li>
                 <li><code>r:1</code> a 1-beat rest</li>
+                <li><code>Am:4 "words"</code> words to show under a step</li>
+                <li><code>[Verse 1]</code> a section name on its own line</li>
               </ul>
               <div class="custom-tab-fields">
                 <label>Song name
@@ -206,10 +211,11 @@ export class TabViewer {
                   <input type="number" id="custom-tab-tempo" class="form-control" min="${MIN_TEMPO}" max="${MAX_TEMPO}" value="100">
                 </label>
               </div>
-              <textarea id="custom-tab-text" class="form-control" rows="4" aria-label="Tab text" placeholder="e.g. Em:4, 0:0:1, 0:3:1, r:1, 1:2+2:4:1"></textarea>
+              <textarea id="custom-tab-text" class="form-control" rows="8" wrap="off" spellcheck="false" aria-label="Tab text" placeholder="e.g. Em:4, 0:0:1, 0:3:1, r:1, 1:2+2:4:1"></textarea>
               <div class="custom-tab-actions">
                 <button type="button" id="btn-load-custom-tab" class="btn btn-sm btn-accent">Load Custom Tab</button>
                 <button type="button" id="btn-save-my-song" class="btn btn-sm btn-primary">💾 Save to My Songs</button>
+                <button type="button" id="btn-copy-song" class="btn btn-sm btn-outline">📋 Copy Song to Share</button>
                 <button type="button" id="btn-delete-my-song" class="btn btn-sm btn-outline" hidden>🗑️ Delete This Song</button>
               </div>
               <p class="custom-tab-status" id="custom-tab-status" role="status"></p>
@@ -269,13 +275,29 @@ export class TabViewer {
 
   // Read the editor. Shows the problem and returns null if the tab text is invalid.
   readCustomSong() {
-    const text = this.container.querySelector('#custom-tab-text').value.trim();
-    const title = this.container.querySelector('#custom-tab-name').value.trim();
+    const textInput = this.container.querySelector('#custom-tab-text');
+    const titleInput = this.container.querySelector('#custom-tab-name');
     const tempoInput = this.container.querySelector('#custom-tab-tempo');
-    const tempo = clampTempo(tempoInput.value);
-    tempoInput.value = tempo;
+    const pasted = splitSongHeader(textInput.value);
     try {
-      return { title, tempo, text, tabColumns: parseTabText(text, resolveChordName) };
+      const sheet = convertChordSheet(pasted.text, resolveChordName);
+      const text = sheet ? sheet.text : pasted.text.trim();
+      const tabColumns = parseTabText(text, resolveChordName);
+
+      // Only change the editor once everything has been read successfully
+      if (pasted.title) titleInput.value = pasted.title.slice(0, 80);
+      const tempo = clampTempo(pasted.tempo || tempoInput.value);
+      tempoInput.value = tempo;
+      textInput.value = text;
+
+      let note = '';
+      if (sheet) {
+        note = ' Your chord sheet has no rhythm, so every chord got 2 beats. Change the numbers to match the song.';
+        if (sheet.swaps.length > 0) {
+          note += ` Swapped chords: ${sheet.swaps.map(([from, to]) => `${from} → ${to}`).join(', ')}.`;
+        }
+      }
+      return { title: titleInput.value.trim(), tempo, text, tabColumns, note };
     } catch (err) {
       this.setCustomStatus(err.message, true);
       return null;
@@ -297,7 +319,7 @@ export class TabViewer {
       tabColumns: song.tabColumns
     });
     this.container.querySelector('#tab-preset-select').value = '';
-    this.setCustomStatus('Loaded. Press Play Tab to hear it.');
+    this.setCustomStatus(`Loaded. Press Play Tab to hear it.${song.note}`);
   }
 
   saveCustomSong() {
@@ -328,7 +350,19 @@ export class TabViewer {
     }
     this.mySongs = songs;
     this.showMySongs(saved.id);
-    this.setCustomStatus(`Saved "${saved.title}" to My Songs.`);
+    this.setCustomStatus(`Saved "${saved.title}" to My Songs.${song.note}`);
+  }
+
+  async copyCustomSong() {
+    const song = this.readCustomSong();
+    if (!song) return;
+    try {
+      await navigator.clipboard.writeText(formatSong(song));
+      this.setCustomStatus('Copied! Paste it into this box on another device, then press Save.');
+    } catch (err) {
+      this.container.querySelector('#custom-tab-text').select();
+      this.setCustomStatus('This browser blocked copying. The text is selected, so press Ctrl+C (or Cmd+C).', true);
+    }
   }
 
   deleteCurrentSong() {
@@ -511,7 +545,7 @@ export class TabViewer {
         const secSlot = document.createElement('div');
         secSlot.className = 'tab-section-slot';
         if (col.section) {
-          secSlot.innerHTML = `<span class="tab-section-pill">${col.section}</span>`;
+          secSlot.innerHTML = `<span class="tab-section-pill">${escapeHtml(col.section)}</span>`;
         }
         colEl.appendChild(secSlot);
       }
@@ -723,7 +757,7 @@ export class TabViewer {
         const word = this.tabColumns[i].lyric;
         if (word) {
           const isActive = i === idx;
-          wordsHtml.push(`<span class="lyric-word ${isActive ? 'active-word' : ''}">${word}</span>`);
+          wordsHtml.push(`<span class="lyric-word ${isActive ? 'active-word' : ''}">${escapeHtml(word)}</span>`);
         }
       }
       lyrEl.innerHTML = wordsHtml.length > 0
@@ -833,6 +867,7 @@ export class TabViewer {
     // Custom tabs & My Songs
     this.container.querySelector('#btn-load-custom-tab').addEventListener('click', () => this.loadCustomSong());
     this.container.querySelector('#btn-save-my-song').addEventListener('click', () => this.saveCustomSong());
+    this.container.querySelector('#btn-copy-song').addEventListener('click', () => this.copyCustomSong());
     this.container.querySelector('#btn-delete-my-song').addEventListener('click', () => this.deleteCurrentSong());
   }
 
